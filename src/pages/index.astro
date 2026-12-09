@@ -29,10 +29,10 @@ const lessons = (await getCollection('learn')).sort((a, b) => a.data.module - b.
           <a class="btn btn-ghost" href="/community/#write">Write for Factoring 101</a>
         </div>
       </div>
-      <a class="syllabus" href="/learn/" aria-label="See the factoring basics">
+      <a class="syllabus" href="/learn/" aria-label="Read the factoring basics">
         <div class="syl-top">
           <span class="code">FCT&nbsp;101</span>
-          <span class="term">Syllabus</span>
+          <span class="term">The basics</span>
         </div>
         <p class="syl-title">Introduction to Factoring</p>
         <ol>
@@ -40,7 +40,7 @@ const lessons = (await getCollection('learn')).sort((a, b) => a.data.module - b.
             <li><span class="n">{pad(l.data.module)}</span><span class="t">{l.data.title}</span></li>
           ))}
         </ol>
-        <div class="syl-foot"><span>Self-paced · Free</span><span class="go">View syllabus →</span></div>
+        <div class="syl-foot"><span>{lessons.length} short reads</span><span class="go">Start reading →</span></div>
       </a>
     </div>
   </section>
