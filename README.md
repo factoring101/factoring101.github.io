@@ -61,4 +61,12 @@ cite sources, and education only (not advice).
 
 GitHub Pages, from `.github/workflows/deploy.yml`. Every push to `main` builds,
 checks and publishes. Pull requests are built and checked but not published.
-`public/CNAME` holds the custom domain, `factoring101.org`.
+
+**Now (testing):** the site lives at https://factoring101.github.io (the repo is
+named `factoring101.github.io` so it is served from the root). `robots.txt` tells
+search engines to stay away.
+
+**At launch:** set the Actions variable `SITE_URL` to `https://factoring101.org`,
+add `public/CNAME` containing `factoring101.org`, set the custom domain under
+Settings > Pages, and point the domain's DNS at GitHub Pages. The same build
+then invites search engines in.

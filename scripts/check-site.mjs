@@ -63,8 +63,10 @@ for (const f of css) {
   if (/(linear|radial|conic)-gradient\(/.test(src)) errors.push(`${relative(DIST, f)}: uses a CSS gradient (brand rule: no gradients)`);
 }
 
-// 7. Custom domain file for GitHub Pages
-if (!existsSync(join(DIST, 'CNAME'))) errors.push('dist/CNAME is missing (needed for factoring101.org on GitHub Pages)');
+// 7. Search engines: keep the test site out of Google until launch
+const live = (process.env.SITE_URL || '').includes('factoring101.org');
+const robots = existsSync(join(DIST, 'robots.txt')) ? readFileSync(join(DIST, 'robots.txt'), 'utf8') : '';
+if (!live && !/Disallow: \//.test(robots)) errors.push('robots.txt must block search engines on the test site');
 
 if (placeholders.length) {
   console.log(`\n${placeholders.length} unresolved placeholder(s), hidden from visitors:`);

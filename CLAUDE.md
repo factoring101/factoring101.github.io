@@ -51,5 +51,6 @@ Content folders (schemas in `src/content.config.ts`): contributors, posts, types
 Contributor posts: keep the author's voice, fix only clarity and errors; never add facts they didn't give.
 Glossary: `src/data/glossary.js`. Shared copy: `src/data/site.js`. Styles: `src/styles/global.css`.
 Missing content: `<Placeholder need="..." />` (src/components/Placeholder.astro), never visible text.
-Hosting: GitHub Pages via `.github/workflows/deploy.yml`; `public/CNAME` = factoring101.org.
+Hosting: GitHub Pages via `.github/workflows/deploy.yml`. Test site first (factoring101.github.io, hidden from search);
+factoring101.org only when the owner says launch (see README, Hosting).
 `scripts/check-site.mjs` is the build gate; never weaken it to get a build through.

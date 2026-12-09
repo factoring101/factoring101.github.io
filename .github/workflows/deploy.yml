@@ -31,6 +31,7 @@ jobs:
         env:
           BUILD_ENV: production
           BANNED_NAMES: ${{ vars.BANNED_NAMES }}
+          SITE_URL: ${{ vars.SITE_URL }}
       - if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v5
         with:
