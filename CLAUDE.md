@@ -1,7 +1,8 @@
 # Factoring 101 website — rules for Claude
 
 The website at factoring101.org. Factoring 101 is a free, non-commercial educational
-hub about factoring (especially invoice factoring): guides, articles and a podcast.
+community about factoring (especially invoice factoring): contributor posts, guides to every
+kind of factoring, a podcast, news and events.
 Tagline: "Factoring, explained."
 
 The owner is not a developer. Explain changes in plain words, and keep the site
@@ -46,7 +47,8 @@ simple enough that a one-line request can change it.
 
 ## Where things live
 
-Lessons: `src/content/learn/*.md`. Articles: `src/content/articles/`. Podcast: `src/content/podcast/`.
+Content folders (schemas in `src/content.config.ts`): contributors, posts, types, news, events, podcast, learn (basics) under `src/content/`.
+Contributor posts: keep the author's voice, fix only clarity and errors; never add facts they didn't give.
 Glossary: `src/data/glossary.js`. Shared copy: `src/data/site.js`. Styles: `src/styles/global.css`.
 Missing content: `<Placeholder need="..." />` (src/components/Placeholder.astro), never visible text.
 Hosting: GitHub Pages via `.github/workflows/deploy.yml`; `public/CNAME` = factoring101.org.

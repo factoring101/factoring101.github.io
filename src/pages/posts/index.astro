@@ -1,0 +1,57 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PostCard from '../../components/PostCard.astro';
+const posts = (await getCollection('posts', ({ data }) => !data.draft)).sort((a, b) => b.data.date - a.data.date);
+const types = (await getCollection('types')).sort((a, b) => a.data.order - b.data.order);
+---
+<Base title="Posts" description="Posts from Factoring 101 contributors: practitioners, business owners and advisors writing about factoring.">
+  <section class="page-hero on-navy grid-bg">
+    <div class="wrap">
+      <span class="eyebrow">Posts</span>
+      <h1>From the community</h1>
+      <p class="lede">Written by people who work with factoring: practitioners, business owners and advisors. Every author's affiliation is disclosed.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      {posts.length ? (
+        <>
+          <div class="filters" role="group" aria-label="Filter by type">
+            <button class="chip on" data-f="">All</button>
+            {types.map((t) => <button class="chip" data-f={t.id}>{t.data.short}</button>)}
+          </div>
+          <div class="list">
+            {posts.map((p) => <div class="item" data-types={p.data.types.map((t) => t.id).join(' ')}><PostCard post={p} /></div>)}
+          </div>
+        </>
+      ) : (
+        <div class="slot big">
+          <span class="kicker">Coming soon</span>
+          <p class="big-t">The first posts are being written by our founding contributors.</p>
+          <p>Work in or around factoring? We'd like to hear from you.</p>
+          <a class="btn btn-primary" href="/community/#write">Write for Factoring 101 <span class="arrow">→</span></a>
+        </div>
+      )}
+    </div>
+  </section>
+</Base>
+<script>
+  const chips = document.querySelectorAll<HTMLButtonElement>('.filters .chip');
+  const items = document.querySelectorAll<HTMLElement>('.list .item');
+  chips.forEach((c) => c.addEventListener('click', () => {
+    chips.forEach((x) => x.classList.toggle('on', x === c));
+    const f = c.dataset.f;
+    items.forEach((i) => { i.hidden = !!f && !i.dataset.types!.split(' ').includes(f!); });
+  }));
+</script>
+<style>
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+  .filters .chip { cursor: pointer; font: inherit; font-size: .85rem; font-weight: 600; }
+  .filters .chip.on { background: var(--navy); color: var(--white); border-color: var(--navy); }
+  .list { display: grid; grid-template-columns: repeat(2, 1fr); column-gap: 40px; }
+  .slot.big { align-items: flex-start; padding: 48px; }
+  .big-t { font-size: 1.5rem; font-weight: 800; color: var(--navy) !important; letter-spacing: -0.02em; }
+  .slot .btn { margin-top: 10px; }
+  @media (max-width: 760px) { .list { grid-template-columns: 1fr; } }
+</style>

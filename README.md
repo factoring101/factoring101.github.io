@@ -12,21 +12,32 @@ npm run preview  # serve dist/ locally
 
 ## Where things live
 
-| What | Where |
-| --- | --- |
-| Course lessons (one Markdown file each) | `src/content/learn/` |
-| Articles | `src/content/articles/` |
-| Podcast episodes | `src/content/podcast/` |
-| Glossary | `src/data/glossary.js` |
-| Site name, nav, tagline, homepage steps | `src/data/site.js` |
-| Colours, fonts, shared styles | `src/styles/global.css` |
-| Pages | `src/pages/` |
-| Logo, favicons | `public/brand/`, `public/` |
+Every kind of content is a folder of Markdown files. The file name becomes the URL.
 
-To add an article, add a Markdown file in `src/content/articles/` with
-`title`, `summary` and `date` at the top. A podcast episode works the same way
-in `src/content/podcast/` (`episode`, `title`, `summary`, `date`, and an
-`audioUrl` or `youtubeUrl`).
+| What | Folder | Shows up at |
+| --- | --- | --- |
+| Contributors (name, role, affiliation, photo) | `src/content/contributors/` | `/contributors/` and every byline |
+| Posts (title, summary, date, author, types) | `src/content/posts/` | `/posts/`, the homepage and each type page |
+| Kinds of factoring | `src/content/types/` | `/factoring/` |
+| News (title, date, source, sourceUrl) | `src/content/news/` | `/news/` |
+| Events (title, start, location, organizer, url) | `src/content/events/` | `/events/` |
+| Podcast episodes | `src/content/podcast/` | `/podcast/` |
+| Basics explainers | `src/content/learn/` | `/learn/` |
+| Glossary | `src/data/glossary.js` | `/glossary/` |
+| Site-wide text, links still owed | `src/data/site.js` | everywhere |
+| Colours, fonts, shared styles | `src/styles/global.css` | everywhere |
+
+The fields each folder needs are listed in `src/content.config.ts`. A post's
+`author` is a contributor's file name, and its `types` are file names from
+`src/content/types/` (e.g. `[freight, invoice]`).
+
+### Publishing a contributor's post
+
+1. Add the contributor once: `src/content/contributors/jane-doe.md`.
+2. Add the post: `src/content/posts/my-post.md` with `author: jane-doe`.
+3. Open a pull request; merging it publishes the post.
+
+With Claude, just paste the draft and say who wrote it.
 
 ## The site check
 

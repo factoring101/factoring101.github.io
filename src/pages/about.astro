@@ -3,30 +3,27 @@ import Base from '../layouts/Base.astro';
 import Placeholder from '../components/Placeholder.astro';
 import { independence, site } from '../data/site.js';
 ---
-<Base title="About" description="Why Factoring 101 exists, who it's for, and how it stays independent.">
+<Base title="About" description="Why Factoring 101 exists, how it stays independent, and who it's for.">
   <section class="page-hero on-navy grid-bg">
     <div class="wrap">
       <span class="eyebrow">About</span>
       <h1>Why Factoring 101 exists</h1>
-      <p class="lede">Factoring is useful, but the information about it mostly comes from companies selling it. This site explains it without the sales pitch.</p>
+      <p class="lede">Most information about factoring comes from companies selling it. Factoring 101 is a place where people who know the industry explain it honestly, in plain English.</p>
     </div>
   </section>
   <section class="section">
     <div class="narrow prose">
-      <h2>Who it's for</h2>
-      <p>Small business owners, owner-operators, bookkeepers, students and anyone who has been offered factoring and wants to understand it before deciding anything.</p>
-
-      <h2>What you'll find here</h2>
+      <h2>What's here</h2>
       <ul>
-        <li>A short, free <a href="/learn/">course</a> that starts from zero.</li>
-        <li>A plain-English <a href="/glossary/">glossary</a>.</li>
-        <li>A <a href="/tools/true-cost/">calculator</a> that shows what a quote really costs.</li>
-        <li><a href="/articles/">Articles</a> and a <a href="/podcast/">podcast</a> for deeper dives.</li>
+        <li><a href="/posts/">Posts</a> from <a href="/contributors/">contributors</a> with real experience.</li>
+        <li>A guide to <a href="/factoring/">every kind of factoring</a>, plus <a href="/learn/">the basics</a> for beginners.</li>
+        <li>A <a href="/podcast/">podcast</a>, <a href="/news/">news</a> and an <a href="/events/">events calendar</a>.</li>
+        <li>Free tools: a <a href="/glossary/">glossary</a> and a <a href="/tools/true-cost/">true cost calculator</a>.</li>
       </ul>
 
       <h2>How we stay independent</h2>
       <p>{independence}</p>
-      <p>Facts that aren't common knowledge, such as laws and market figures, are linked to their sources. If you spot a mistake, we want to fix it.</p>
+      <p>Every contributor follows our <a href="/community/#guidelines">guidelines</a>: educate, don't sell; disclose affiliations; cite sources. If you spot a mistake, we want to fix it.</p>
 
       {site.about ? <><h2>Who runs it</h2><p>{site.about}</p></> : <Placeholder need="About: who runs Factoring 101 and why (a few sentences from the owner), set site.about in src/data/site.js" />}
 
@@ -34,7 +31,3 @@ import { independence, site } from '../data/site.js';
     </div>
   </section>
 </Base>
-<style>
-  .page-hero { padding: clamp(48px, 7vw, 88px) 0; }
-  .page-hero h1 { margin: 16px 0 14px; }
-</style>

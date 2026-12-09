@@ -16,7 +16,7 @@ Before buying anything, a factor usually:
 
 1. **Reviews your business**, and especially **your customers**, since their credit is what backs the invoices.
 2. **Signs an agreement** with you that sets out fees, which invoices it will buy, what happens if a customer doesn't pay, and how long the agreement lasts.
-3. **Files a public notice** (in the US, often a UCC-1 financing statement) that it has an interest in your receivables. Lesson 6 explains this.
+3. **Files a public notice** (in the US, often a UCC-1 financing statement) that it has an interest in your receivables. [Basics 06](/learn/the-legal-side/) explains this.
 
 ## Step 1: You do the work and invoice
 
@@ -52,4 +52,4 @@ Once the invoice is paid, the factor releases the reserve to you, **minus its fe
 
 - **Slow payers.** Many fees grow the longer an invoice stays unpaid.
 - **Disputes.** If your customer disputes the work, the factor may hold or charge back the money.
-- **Non-payment.** What happens next depends on whether your deal is recourse or non-recourse. That's the next lesson.
+- **Non-payment.** What happens next depends on whether your deal is recourse or non-recourse. That's the [next explainer](/learn/recourse-vs-non-recourse/).

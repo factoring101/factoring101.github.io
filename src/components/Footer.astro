@@ -11,32 +11,41 @@ const year = new Date().getFullYear();
       <p class="small">{independence}</p>
     </div>
     <nav aria-label="Footer">
-      <p class="head">Explore</p>
+      <p class="head">Read and listen</p>
       <ul>{nav.map((i) => <li><a href={i.href}>{i.label}</a></li>)}</ul>
     </nav>
     <div>
-      <p class="head">Start here</p>
+      <p class="head">Community</p>
       <ul>
-        <li><a href="/learn/what-is-factoring/">What is factoring?</a></li>
-        <li><a href="/learn/how-a-deal-works/">How a deal works</a></li>
+        <li><a href="/community/">Join the community</a></li>
+        <li><a href="/community/#write">Write for Factoring 101</a></li>
+        <li><a href="/contributors/">Contributors</a></li>
+        <li><a href="/community/#guidelines">Contributor guidelines</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="head">Tools</p>
+      <ul>
+        <li><a href="/glossary/">Glossary</a></li>
         <li><a href="/tools/true-cost/">True cost calculator</a></li>
+        <li><a href="/about/">About</a></li>
       </ul>
     </div>
   </div>
   <div class="wrap legal">
     <span>© {year} Factoring 101</span>
-    <span>Education only. Not legal, tax or financial advice.</span>
+    <span>Education and discussion only. Not legal, tax or financial advice.</span>
   </div>
 </footer>
 <style>
-  .site-footer { padding: 72px 0 28px; margin-top: 0; }
-  .grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 48px; }
+  .site-footer { padding: 72px 0 28px; }
+  .grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; }
   .tag { margin: 18px 0 10px; font-weight: 700; font-size: 1.1rem; }
-  .small { color: #B9C4D3; font-size: .92rem; max-width: 46ch; }
+  .small { color: #B9C4D3; font-size: .9rem; max-width: 46ch; }
   .head { font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: #B9C4D3; font-weight: 700; }
   ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
   a { text-decoration: none; }
   a:hover { text-decoration: underline; text-decoration-color: var(--orange); }
   .legal { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-top: 56px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,.12); font-size: .85rem; color: #B9C4D3; }
-  @media (max-width: 760px) { .grid { grid-template-columns: 1fr; gap: 32px; } }
+  @media (max-width: 860px) { .grid { grid-template-columns: 1fr 1fr; gap: 32px; } .grid > div:first-child { grid-column: 1 / -1; } }
 </style>

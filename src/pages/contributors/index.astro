@@ -1,0 +1,50 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { contributorKinds } from '../../data/site.js';
+const people = (await getCollection('contributors')).sort((a, b) => Number(b.data.founding) - Number(a.data.founding) || a.data.name.localeCompare(b.data.name));
+---
+<Base title="Contributors" description="The practitioners, business owners and advisors who write and speak on Factoring 101.">
+  <section class="page-hero on-navy grid-bg">
+    <div class="wrap">
+      <span class="eyebrow">Contributors</span>
+      <h1>The people behind the posts</h1>
+      <p class="lede">Factoring 101 is written by people with real experience of factoring. Each one's role and affiliation is listed, so you always know where a view comes from.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <div class="grid">
+        {people.map((p) => (
+          <a class="card person" href={`/contributors/${p.id}/`}>
+            {p.data.photo ? <img src={p.data.photo} alt="" width="88" height="88" /> : <span class="avatar" aria-hidden="true">{p.data.name.split(' ').map((w) => w[0]).slice(0, 2).join('')}</span>}
+            {p.data.founding && <span class="kicker">Founding contributor</span>}
+            <h2>{p.data.name}</h2>
+            <p>{p.data.role}{p.data.affiliation && <><br />{p.data.affiliation}</>}</p>
+          </a>
+        ))}
+        {contributorKinds.map((k) => (
+          <a class="slot person" href="/community/#write">
+            <span class="avatar empty" aria-hidden="true">+</span>
+            <span class="kicker">Open seat · {k.title}</span>
+            <p>{k.body}</p>
+            <span class="go">Apply to write →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .person { display: flex !important; flex-direction: column; gap: 8px; text-decoration: none; color: inherit; }
+  .person img { border-radius: 50%; object-fit: cover; }
+  .avatar { width: 88px; height: 88px; border-radius: 50%; background: var(--navy); color: var(--white); display: grid; place-items: center; font-weight: 800; font-size: 1.5rem; margin-bottom: 8px; }
+  .avatar.empty { background: transparent; border: 2px dashed var(--slate); color: var(--slate); font-weight: 300; font-size: 2rem; }
+  .person h2 { font-size: 1.25rem; margin: 0; }
+  .person p { color: var(--slate); margin: 0; }
+  .go { margin-top: auto; font-weight: 700; color: var(--navy); }
+  a.slot:hover { border-color: var(--orange); }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
+</style>

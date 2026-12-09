@@ -1,0 +1,63 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+const all = await getCollection('events');
+const now = new Date();
+const upcoming = all.filter((e) => (e.data.end ?? e.data.start) >= now).sort((a, b) => a.data.start - b.data.start);
+const past = all.filter((e) => (e.data.end ?? e.data.start) < now).sort((a, b) => b.data.start - a.data.start).slice(0, 10);
+const day = (d) => d.toLocaleDateString('en-US', { day: 'numeric', timeZone: 'UTC' });
+const mon = (d) => d.toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+---
+<Base title="Events" description="Factoring conferences, webinars and meetups, plus Factoring 101 community events.">
+  <section class="page-hero on-navy grid-bg">
+    <div class="wrap">
+      <span class="eyebrow">Events</span>
+      <h1>Events calendar</h1>
+      <p class="lede">Conferences, webinars and meetups across the factoring industry, plus our own community events.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="narrow">
+      <div class="rule-head"><h2>Upcoming</h2><a href="/community/#events">Add an event →</a></div>
+      {upcoming.length ? (
+        <ul class="ev">
+          {upcoming.map((e) => (
+            <li class:list={{ ours: e.data.ours }}>
+              <span class="date"><strong>{day(e.data.start)}</strong>{mon(e.data.start)}</span>
+              <div>
+                {e.data.ours && <span class="kicker">Factoring 101 event</span>}
+                <h3><a href={e.data.url} rel="noopener">{e.data.title}</a></h3>
+                <p>{e.data.location} · {e.data.organizer}</p>
+                {e.body && <p>{e.body}</p>}
+              </div>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <div class="slot">
+          <span class="kicker">Nothing listed yet</span>
+          <p>Running or going to a factoring event? Tell us and we'll add it to the calendar.</p>
+          <a href="/community/#events">Submit an event →</a>
+        </div>
+      )}
+      {past.length > 0 && (
+        <>
+          <div class="rule-head past"><h2>Past events</h2></div>
+          <ul class="ev dim">{past.map((e) => <li><span class="date"><strong>{day(e.data.start)}</strong>{mon(e.data.start)}</span><div><h3><a href={e.data.url} rel="noopener">{e.data.title}</a></h3><p>{e.data.location}</p></div></li>)}</ul>
+        </>
+      )}
+    </div>
+  </section>
+</Base>
+<style>
+  .ev { list-style: none; margin: 0; padding: 0; }
+  .ev li { display: flex; gap: 20px; padding: 20px 0; border-bottom: 1px solid var(--line); }
+  .ev li.ours { background: #FFF6F2; padding-inline: 14px; border-radius: 10px; }
+  .date { display: grid; place-content: center; text-align: center; width: 72px; height: 72px; border-radius: 14px; background: var(--navy); color: #B9C4D3; font-size: .72rem; text-transform: uppercase; font-weight: 700; line-height: 1.1; flex: none; }
+  .date strong { font-size: 1.6rem; color: var(--white); }
+  .ev h3 { margin: 4px 0; }
+  .ev h3 a { text-decoration: none; }
+  .ev p { color: var(--slate); margin: 0; }
+  .dim { opacity: .75; }
+  .past { margin-top: 56px; }
+</style>

@@ -8,7 +8,7 @@ takeaways:
   - Reverse factoring is set up by the buyer, not the seller.
 ---
 
-"Factoring" is a family, not a single product. Most types are the same core idea, *selling receivables for cash now*, set up for a particular industry or need.
+"Factoring" is a family, not a single product. Most types are the same core idea, *selling receivables for cash now*, set up for a particular industry or need. Each one has its own page under [Factoring types](/factoring/), with more detail and related posts.
 
 ## By industry
 
@@ -35,7 +35,7 @@ takeaways:
 
 ## By who carries the risk
 
-**Recourse vs. non-recourse**, covered in [Lesson 3](/learn/recourse-vs-non-recourse/).
+**Recourse vs. non-recourse**, covered in [Basics 03](/learn/recourse-vs-non-recourse/).
 
 ## Turned around: reverse factoring
 

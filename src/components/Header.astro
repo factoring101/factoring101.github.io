@@ -2,11 +2,17 @@
 import Logo from './Logo.astro';
 import { nav } from '../data/site.js';
 const path = Astro.url.pathname;
-const isActive = (href) => href !== '/' && path.startsWith(href.replace(/\/$/, ''));
+const isActive = (href) => path.startsWith(href.replace(/\/$/, ''));
 ---
+<div class="topline">
+  <div class="wrap tl">
+    <span>The independent community for factoring</span>
+    <span class="tl-links"><a href="/glossary/">Glossary</a><a href="/tools/true-cost/">Cost calculator</a><a href="/about/">About</a></span>
+  </div>
+</div>
 <header class="site-header">
   <div class="wrap bar">
-    <a href="/" class="home" aria-label="Factoring 101 home"><Logo size={22} /></a>
+    <a href="/" class="home" aria-label="Factoring 101 home"><Logo size={23} /></a>
     <nav aria-label="Main">
       <ul class="links">
         {nav.map((item) => (
@@ -14,36 +20,45 @@ const isActive = (href) => href !== '/' && path.startsWith(href.replace(/\/$/, '
         ))}
       </ul>
     </nav>
-    <a class="btn btn-primary cta" href="/learn/what-is-factoring/">Start the course</a>
+    <a class="btn btn-primary cta" href="/community/">Join the community</a>
     <details class="menu">
       <summary aria-label="Open menu"><span></span><span></span><span></span></summary>
       <div class="panel">
         {nav.map((item) => <a href={item.href}>{item.label}</a>)}
-        <a class="btn btn-primary" href="/learn/what-is-factoring/">Start the course</a>
+        <a href="/glossary/">Glossary</a>
+        <a href="/tools/true-cost/">Cost calculator</a>
+        <a href="/about/">About</a>
+        <a class="btn btn-primary" href="/community/">Join the community</a>
       </div>
     </details>
   </div>
 </header>
 <style>
-  .site-header { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.92); backdrop-filter: saturate(1.4) blur(10px); border-bottom: 1px solid var(--line); }
-  .bar { display: flex; align-items: center; gap: 28px; height: 70px; }
+  .topline { background: var(--navy); color: #B9C4D3; font-size: .8rem; }
+  .tl { display: flex; justify-content: space-between; gap: 16px; height: 34px; align-items: center; }
+  .tl-links { display: flex; gap: 18px; }
+  .tl-links a { color: #DCE3EC; text-decoration: none; }
+  .tl-links a:hover { color: var(--white); text-decoration: underline; text-decoration-color: var(--orange); }
+  .site-header { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.94); backdrop-filter: saturate(1.4) blur(10px); border-bottom: 1px solid var(--line); }
+  .bar { display: flex; align-items: center; gap: 24px; height: 72px; }
   .home { text-decoration: none; }
   nav { margin-left: auto; }
-  .links { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; }
-  .links a { display: block; padding: 8px 12px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: .95rem; color: var(--slate); }
+  .links { display: flex; gap: 2px; list-style: none; margin: 0; padding: 0; }
+  .links a { display: block; padding: 8px 11px; text-decoration: none; font-weight: 600; font-size: .94rem; color: var(--slate); border-radius: 8px; }
   .links a:hover { color: var(--navy); background: var(--gray); }
   .links a[aria-current='page'] { color: var(--navy); box-shadow: inset 0 -2px 0 var(--orange); border-radius: 0; }
   .cta { padding: .7em 1.1em; font-size: .9rem; }
   .menu { display: none; }
-  @media (max-width: 940px) {
+  @media (max-width: 1060px) {
     nav, .cta { display: none; }
     .menu { display: block; margin-left: auto; position: relative; }
     .menu summary { list-style: none; cursor: pointer; width: 44px; height: 44px; display: grid; place-content: center; gap: 5px; border-radius: 10px; }
     .menu summary::-webkit-details-marker { display: none; }
     .menu summary span { display: block; width: 22px; height: 2px; background: var(--navy); border-radius: 2px; }
     .panel { position: absolute; right: 0; top: 54px; width: min(300px, 90vw); background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 10px; display: grid; gap: 2px; }
-    .panel a:not(.btn) { padding: 12px 14px; border-radius: 8px; text-decoration: none; font-weight: 600; }
+    .panel a:not(.btn) { padding: 11px 14px; border-radius: 8px; text-decoration: none; font-weight: 600; }
     .panel a:not(.btn):hover { background: var(--gray); }
     .panel .btn { justify-content: center; margin-top: 8px; }
   }
+  @media (max-width: 640px) { .tl-links { display: none; } }
 </style>

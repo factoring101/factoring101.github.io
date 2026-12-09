@@ -1,31 +1,43 @@
 // Everything the site says in more than one place lives here.
-// Rule: extract, never invent. Missing facts use PLACEHOLDER (see src/components/Placeholder.astro).
+// Rule: extract, never invent. Missing facts use <Placeholder need="..." />.
 
 export const site = {
   name: 'Factoring 101',
   url: 'https://factoring101.org',
   tagline: 'Factoring, explained.',
+  headline: 'Factoring, explained by the people who do it.',
   description:
-    'Factoring 101 is a free, independent guide to invoice factoring and its cousins: plain-English lessons, a glossary, a cost calculator, articles and a podcast.',
-  // Contact email is still owed by the owner. Leave null until supplied.
-  email: null,
-  // A few sentences from the owner on who runs the site and why. Still owed.
-  about: null,
+    'Factoring 101 is an independent community for the factoring industry: posts from credible practitioners, plain-English guides to every kind of factoring, a podcast, news and events.',
+  // Still owed by the owner. Leave null until supplied; the site hides what depends on them.
+  email: null,        // public contact email
+  applyUrl: null,     // link to the contributor application form (Tally, Google Form...)
+  newsletterUrl: null,// link to the newsletter sign-up
+  about: null,        // a few sentences on who runs Factoring 101 and why
 };
 
 export const nav = [
-  { href: '/learn/', label: 'Learn' },
-  { href: '/glossary/', label: 'Glossary' },
-  { href: '/tools/true-cost/', label: 'Calculator' },
-  { href: '/articles/', label: 'Articles' },
+  { href: '/posts/', label: 'Posts' },
+  { href: '/factoring/', label: 'Factoring types' },
   { href: '/podcast/', label: 'Podcast' },
-  { href: '/about/', label: 'About' },
+  { href: '/news/', label: 'News' },
+  { href: '/events/', label: 'Events' },
+  { href: '/learn/', label: 'Basics' },
 ];
 
 export const independence =
-  'Factoring 101 is independent and non-commercial. It does not sell factoring, broker deals or recommend providers. Everything here is general education, not legal, tax or financial advice.';
+  'Factoring 101 is independent and non-commercial. It does not sell factoring, broker deals or recommend providers. Contributors share their own views and disclose who they work for. Nothing here is legal, tax or financial advice.';
 
-// The four steps on the homepage diagram.
+// Who we invite to write and speak. Shown on the homepage and the community page.
+export const contributorKinds = [
+  { title: 'Practitioners', body: 'Underwriters, account managers, collections and operations people who work inside factoring every day.' },
+  { title: 'Business owners', body: 'Owners and finance leads who have used factoring and can say what it was really like.' },
+  { title: 'Advisors', body: 'Attorneys, CPAs, bankers and consultants who see deals from the outside.' },
+];
+
+export const fmtDate = (d, long = false) =>
+  d.toLocaleDateString('en-US', { month: long ? 'long' : 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+
+// The four steps on the "how it works" diagram.
 export const howItWorks = [
   { n: '01', title: 'You do the work', body: 'You deliver the goods or finish the job, and send your customer an invoice with payment terms.' },
   { n: '02', title: 'You sell the invoice', body: 'Instead of waiting, you sell that unpaid invoice to a factoring company (the "factor").' },

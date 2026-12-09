@@ -17,8 +17,8 @@ const d = lesson.data;
 <Base title={d.title} description={d.summary} type="article">
   <section class="lesson-hero on-navy grid-bg">
     <div class="narrow">
-      <a class="back" href="/learn/">← Syllabus</a>
-      <div class="kicker"><span class="code">Lesson {pad(d.module)}</span><span>of {pad(total)} · {minutes(lesson.body)} min read</span></div>
+      <a class="back" href="/learn/">← Factoring basics</a>
+      <div class="kicker"><span class="code">Basics {pad(d.module)}</span><span>of {pad(total)} · {minutes(lesson.body)} min read</span></div>
       <h1>{d.title}</h1>
       <p class="lede">{d.summary}</p>
       <div class="progress" aria-hidden="true">
@@ -46,10 +46,10 @@ const d = lesson.data;
 
       <p class="note">General education only, not legal, tax or financial advice. Terms differ between factors and contracts, so always read yours.</p>
 
-      <nav class="pager" aria-label="Lessons">
-        {prev ? <a class="card" href={`/learn/${prev.id}/`}><span>← Lesson {pad(prev.data.module)}</span><strong>{prev.data.title}</strong></a> : <span></span>}
-        {next ? <a class="card next" href={`/learn/${next.id}/`}><span>Lesson {pad(next.data.module)} →</span><strong>{next.data.title}</strong></a>
-              : <a class="card next" href="/tools/true-cost/"><span>Course complete →</span><strong>Try the true cost calculator</strong></a>}
+      <nav class="pager" aria-label="Basics">
+        {prev ? <a class="card" href={`/learn/${prev.id}/`}><span>← Basics {pad(prev.data.module)}</span><strong>{prev.data.title}</strong></a> : <span></span>}
+        {next ? <a class="card next" href={`/learn/${next.id}/`}><span>Basics {pad(next.data.module)} →</span><strong>{next.data.title}</strong></a>
+              : <a class="card next" href="/factoring/"><span>You know the basics →</span><strong>Explore every kind of factoring</strong></a>}
       </nav>
     </div>
   </article>

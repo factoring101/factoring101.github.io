@@ -2,18 +2,26 @@
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import { minutes, pad } from '../../data/reading.js';
+import HowItWorks from '../../components/HowItWorks.astro';
 const lessons = (await getCollection('learn')).sort((a, b) => a.data.module - b.data.module);
 ---
-<Base title="Learn factoring: the free course" description="A free, self-paced course on invoice factoring: what it is, how deals work, recourse, the kinds of factoring, the law and the real cost.">
+<Base title="Factoring basics" description="New to factoring? Seven short, plain-English explainers: what it is, how deals work, recourse, the kinds of factoring, the law and the real cost.">
   <section class="page-hero on-navy grid-bg">
     <div class="wrap">
-      <span class="eyebrow">FCT 101 · Syllabus</span>
-      <h1>Learn factoring</h1>
-      <p class="lede">{lessons.length} short lessons, in order. Each one stands on its own, but they make the most sense read from 01 upward.</p>
+      <span class="eyebrow">Basics</span>
+      <h1>Factoring basics</h1>
+      <p class="lede">New to factoring? Start here. {lessons.length} short explainers that build on each other, from what factoring is to what it really costs.</p>
+    </div>
+  </section>
+  <section class="section section-gray">
+    <div class="wrap">
+      <div class="rule-head"><h2>How invoice factoring works, in 60 seconds</h2></div>
+      <HowItWorks />
     </div>
   </section>
   <section class="section">
     <div class="narrow">
+      <div class="rule-head"><h2>The explainers</h2></div>
       <ol class="syllabus">
         {lessons.map((l) => (
           <li>
@@ -32,9 +40,7 @@ const lessons = (await getCollection('learn')).sort((a, b) => a.data.module - b.
   </section>
 </Base>
 <style>
-  .page-hero { padding: clamp(48px, 7vw, 88px) 0; }
-  .page-hero h1 { margin: 16px 0 14px; }
-  .syllabus { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--navy); }
+  .syllabus { list-style: none; margin: 0; padding: 0; }
   .syllabus a { display: grid; grid-template-columns: 64px 1fr auto; gap: 18px; align-items: start; padding: 26px 8px; border-bottom: 1px solid var(--line); text-decoration: none; color: inherit; transition: background-color .15s ease, padding .15s ease; }
   .syllabus a:hover { background: var(--gray); padding-left: 16px; }
   .n { font-size: 2.2rem; font-weight: 800; letter-spacing: -0.05em; color: var(--orange); line-height: 1; }

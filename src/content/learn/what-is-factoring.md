@@ -40,4 +40,4 @@ Factoring shows up wherever businesses sell to other businesses on payment terms
 
 ## Where to next
 
-The next lesson walks through a deal step by step, from the invoice to the final payment.
+The [next explainer](/learn/how-a-deal-works/) walks through a deal step by step, from the invoice to the final payment.

@@ -125,3 +125,20 @@ a.card:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-co
 
 /* A card can also be dark */
 .card.on-navy { background: var(--navy); color: var(--white); border-color: transparent; }
+
+/* Editorial section header: a heavy rule, a label, and an optional link */
+.rule-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; border-top: 3px solid var(--navy); padding-top: 14px; margin-bottom: 28px; flex-wrap: wrap; }
+.rule-head h2 { font-size: clamp(1.5rem, 2.6vw, 2.1rem); margin: 0; }
+.rule-head a { font-weight: 600; font-size: .95rem; }
+.on-navy .rule-head { border-color: var(--white); }
+.kicker { font-size: .76rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #C2410C; }
+.on-navy .kicker { color: var(--orange); }
+
+/* Empty states that invite people in, instead of looking broken */
+.slot { border: 2px dashed var(--line); border-radius: var(--radius); padding: 26px; display: flex; flex-direction: column; gap: 10px; }
+.slot .kicker { color: var(--slate); }
+.slot p { color: var(--slate); margin: 0; }
+
+.page-hero { padding: clamp(48px, 7vw, 88px) 0; }
+.page-hero h1 { margin: 16px 0 14px; }
+h1, h2 { text-wrap: balance; }

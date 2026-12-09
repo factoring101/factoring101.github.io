@@ -1,0 +1,81 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PostCard from '../../components/PostCard.astro';
+import TypeIcon from '../../components/TypeIcon.astro';
+import { fmtDate } from '../../data/site.js';
+export async function getStaticPaths() {
+  const types = (await getCollection('types')).sort((a, b) => a.data.order - b.data.order);
+  return types.map((type) => ({ params: { slug: type.id }, props: { type, others: types.filter((t) => t.id !== type.id) } }));
+}
+const { type, others } = Astro.props;
+const { Content } = await render(type);
+const d = type.data;
+const tagged = (e) => e.data.types.some((t) => t.id === type.id);
+const posts = (await getCollection('posts', (p) => !p.data.draft && tagged(p))).sort((a, b) => b.data.date - a.data.date);
+const news = (await getCollection('news', tagged)).sort((a, b) => b.data.date - a.data.date).slice(0, 6);
+const episodes = (await getCollection('podcast', tagged)).sort((a, b) => b.data.episode - a.data.episode);
+---
+<Base title={d.title} description={d.summary}>
+  <section class="page-hero on-navy grid-bg">
+    <div class="wrap head">
+      <span class="ticon"><TypeIcon id={type.id} size={40} /></span>
+      <div>
+        <a class="eyebrow back" href="/factoring/">Factoring types</a>
+        <h1>{d.title}</h1>
+        <p class="lede">{d.summary}</p>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap layout">
+      <article class="prose"><Content /></article>
+      <aside>
+        {d.whoUses.length > 0 && (
+          <div class="box">
+            <p class="kicker">Who uses it</p>
+            <ul>{d.whoUses.map((w) => <li>{w}</li>)}</ul>
+          </div>
+        )}
+        <div class="box">
+          <p class="kicker">Know this space?</p>
+          <p>We're looking for contributors with real experience of {d.title.toLowerCase()}.</p>
+          <a href="/community/#write">Write about it →</a>
+        </div>
+        <div class="box">
+          <p class="kicker">Other types</p>
+          <ul class="others">{others.map((o) => <li><a href={`/factoring/${o.id}/`}>{o.data.title}</a></li>)}</ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+  {(posts.length > 0 || news.length > 0 || episodes.length > 0) && (
+    <section class="section section-gray">
+      <div class="wrap">
+        {posts.length > 0 && <><div class="rule-head"><h2>Posts on {d.short.toLowerCase()} factoring</h2></div><div class="posts">{posts.map((p) => <PostCard post={p} />)}</div></>}
+        {news.length > 0 && <><div class="rule-head"><h2>News</h2></div><ul class="news">{news.map((n) => <li><a href={n.data.sourceUrl} rel="noopener">{n.data.title}</a> <small>{n.data.source} · {fmtDate(n.data.date)}</small></li>)}</ul></>}
+        {episodes.length > 0 && <><div class="rule-head"><h2>Podcast</h2></div><ul class="news">{episodes.map((e) => <li><a href="/podcast/">{e.data.title}</a></li>)}</ul></>}
+      </div>
+    </section>
+  )}
+</Base>
+<style>
+  .head { display: flex; gap: 28px; align-items: center; }
+  .ticon { width: 88px; height: 88px; border-radius: 20px; background: var(--orange); color: var(--navy); display: grid; place-items: center; flex: none; }
+  .back { text-decoration: none; }
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 56px; align-items: start; }
+  .layout .prose { max-width: 720px; }
+  aside { display: grid; gap: 16px; position: sticky; top: 100px; }
+  .box { border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
+  .box p:not(.kicker) { color: var(--slate); font-size: .95rem; }
+  .box ul { margin: 8px 0 0; padding-left: 1.1em; }
+  .box li { margin: 4px 0; }
+  .box li::marker { color: var(--orange); }
+  .others { list-style: none; padding: 0 !important; }
+  .posts { display: grid; grid-template-columns: 1fr 1fr; column-gap: 40px; margin-bottom: 40px; }
+  .news { padding-left: 1.1em; margin-bottom: 40px; }
+  .news li { margin: 8px 0; }
+  small { color: var(--slate); }
+  @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } aside { position: static; } .posts { grid-template-columns: 1fr; } }
+  @media (max-width: 600px) { .head { flex-direction: column; align-items: flex-start; } .ticon { width: 64px; height: 64px; } }
+</style>
