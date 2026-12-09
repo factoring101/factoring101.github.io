@@ -1,0 +1,144 @@
+@import '@fontsource-variable/inter/opsz.css';
+
+:root {
+  --navy: #13233A;
+  --navy-2: #1C3150;      /* lifted navy for cards on navy */
+  --orange: #FF6B35;
+  --slate: #5B6B80;
+  --gray: #F4F6F9;
+  --line: #DFE4EB;
+  --white: #FFFFFF;
+  --ink: #13233A;
+
+  --font: 'Inter Variable', Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --radius: 14px;
+  --radius-sm: 8px;
+  --shadow: 0 1px 2px rgba(19, 35, 58, .06), 0 8px 24px rgba(19, 35, 58, .08);
+  --wrap: 1160px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-optical-sizing: auto;
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--ink);
+  background: var(--white);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 { line-height: 1.12; letter-spacing: -0.022em; margin: 0 0 .5em; font-weight: 700; }
+h1 { font-size: clamp(2.4rem, 5.6vw, 4.6rem); font-weight: 800; letter-spacing: -0.04em; }
+h2 { font-size: clamp(1.7rem, 3.2vw, 2.6rem); letter-spacing: -0.03em; }
+h3 { font-size: 1.22rem; }
+p { margin: 0 0 1em; }
+img, svg { max-width: 100%; display: block; }
+
+a { color: var(--navy); text-decoration-color: var(--orange); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+a:hover { text-decoration-color: var(--navy); }
+:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; border-radius: 4px; }
+
+.wrap { width: min(var(--wrap), 100% - 40px); margin-inline: auto; }
+.narrow { width: min(740px, 100% - 40px); margin-inline: auto; }
+
+.eyebrow {
+  display: inline-flex; align-items: center; gap: .55em;
+  font-size: .78rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--slate);
+}
+.eyebrow::before { content: ''; width: 18px; height: 2px; background: var(--orange); }
+.on-navy .eyebrow { color: #B9C4D3; }
+
+.lede { font-size: clamp(1.08rem, 1.6vw, 1.28rem); color: var(--slate); max-width: 60ch; }
+.on-navy .lede { color: #C9D2DE; }
+
+/* Buttons. Orange buttons carry navy text: white on orange fails contrast. */
+.btn {
+  display: inline-flex; align-items: center; gap: .5em;
+  padding: .85em 1.3em; border-radius: 999px;
+  font-weight: 700; font-size: .98rem; text-decoration: none; line-height: 1;
+  border: 2px solid transparent; transition: transform .15s ease, background-color .15s ease, border-color .15s ease;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn-primary { background: var(--orange); color: var(--navy); }
+.btn-primary:hover { background: #FF8257; }
+.btn-ghost { border-color: currentColor; color: inherit; }
+.on-navy .btn-ghost { color: var(--white); border-color: rgba(255,255,255,.45); }
+.on-navy .btn-ghost:hover { border-color: var(--white); }
+.btn .arrow { transition: transform .15s ease; }
+.btn:hover .arrow { transform: translateX(3px); }
+
+.section { padding: clamp(64px, 9vw, 112px) 0; }
+.section-gray { background: var(--gray); }
+.on-navy { background: var(--navy); color: var(--white); }
+.on-navy a { color: var(--white); }
+
+.section-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; margin-bottom: 40px; }
+.section-head h2 { margin: .35em 0 0; max-width: 20ch; }
+
+.card {
+  background: var(--white); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 26px; transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+a.card { display: block; text-decoration: none; color: inherit; }
+a.card:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: transparent; }
+
+.chip {
+  display: inline-block; padding: .3em .75em; border-radius: 999px;
+  font-size: .82rem; font-weight: 600; background: var(--gray); color: var(--navy); border: 1px solid var(--line);
+}
+
+/* Long-form text (lessons, articles) */
+.prose { font-size: 1.08rem; }
+.prose h2 { font-size: 1.6rem; margin-top: 2em; }
+.prose h3 { font-size: 1.2rem; margin-top: 1.6em; }
+.prose ul, .prose ol { padding-left: 1.3em; margin: 0 0 1.2em; }
+.prose li { margin: .35em 0; }
+.prose li::marker { color: var(--orange); font-weight: 700; }
+.prose blockquote {
+  margin: 1.6em 0; padding: 18px 22px; background: var(--gray); border-left: 4px solid var(--orange);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+.prose blockquote p:last-child { margin: 0; }
+.prose strong { font-weight: 650; }
+.prose table { width: 100%; border-collapse: collapse; margin: 1.4em 0; font-size: .96rem; }
+.prose th, .prose td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.prose th { background: var(--gray); font-weight: 700; }
+
+.note {
+  font-size: .9rem; color: var(--slate); border: 1px dashed var(--line); border-radius: var(--radius-sm);
+  padding: 14px 16px; background: var(--white);
+}
+
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+/* Faint graph-paper texture used on navy sections. Lines only, no gradients of colour. */
+.grid-bg {
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M40 0H0V40' fill='none' stroke='%23ffffff' stroke-opacity='.06'/%3E%3C/svg%3E");
+}
+
+/* A card can also be dark */
+.card.on-navy { background: var(--navy); color: var(--white); border-color: transparent; }
+
+/* Editorial section header: a heavy rule, a label, and an optional link */
+.rule-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; border-top: 3px solid var(--navy); padding-top: 14px; margin-bottom: 28px; flex-wrap: wrap; }
+.rule-head h2 { font-size: clamp(1.5rem, 2.6vw, 2.1rem); margin: 0; }
+.rule-head a { font-weight: 600; font-size: .95rem; }
+.on-navy .rule-head { border-color: var(--white); }
+.kicker { font-size: .76rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #C2410C; }
+.on-navy .kicker { color: var(--orange); }
+
+/* Empty states that invite people in, instead of looking broken */
+.slot { border: 2px dashed var(--line); border-radius: var(--radius); padding: 26px; display: flex; flex-direction: column; gap: 10px; }
+.slot .kicker { color: var(--slate); }
+.slot p { color: var(--slate); margin: 0; }
+
+.page-hero { padding: clamp(48px, 7vw, 88px) 0; }
+.page-hero h1 { margin: 16px 0 14px; }
+h1, h2 { text-wrap: balance; }

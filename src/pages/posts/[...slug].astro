@@ -1,0 +1,55 @@
+---
+import { getCollection, getEntry, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { minutes } from '../../data/reading.js';
+import { fmtDate } from '../../data/site.js';
+export async function getStaticPaths() {
+  const posts = await getCollection('posts', ({ data }) => !data.draft);
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+const { post } = Astro.props;
+const { Content } = await render(post);
+const d = post.data;
+const author = await getEntry(d.author);
+const types = await Promise.all(d.types.map((t) => getEntry(t)));
+const initials = author.data.name.split(' ').map((w) => w[0]).slice(0, 2).join('');
+---
+<Base title={d.title} description={d.summary} type="article">
+  <section class="hero on-navy grid-bg">
+    <div class="narrow">
+      <p class="kick">{types.map((t) => <a href={`/factoring/${t.id}/`}>{t.data.short}</a>)}</p>
+      <h1>{d.title}</h1>
+      <p class="lede">{d.summary}</p>
+      <p class="meta">By <a href={`/contributors/${author.id}/`}>{author.data.name}</a> · {fmtDate(d.date, true)} · {minutes(post.body)} min read</p>
+    </div>
+  </section>
+  <article class="section">
+    <div class="narrow">
+      <div class="prose"><Content /></div>
+      <aside class="author">
+        {author.data.photo ? <img src={author.data.photo} alt="" width="72" height="72" /> : <span class="avatar" aria-hidden="true">{initials}</span>}
+        <div>
+          <p class="name"><a href={`/contributors/${author.id}/`}>{author.data.name}</a></p>
+          <p class="role">{author.data.role}{author.data.affiliation && <> · {author.data.affiliation}</>}</p>
+          <p class="disc">The views here are the author's own{author.data.affiliation ? `, not necessarily those of ${author.data.affiliation}` : ''}. Factoring 101 doesn't endorse any provider.</p>
+        </div>
+      </aside>
+      <p class="note">Education and discussion only, not legal, tax or financial advice.</p>
+    </div>
+  </article>
+</Base>
+<style>
+  .hero { padding: 48px 0 56px; }
+  .kick { display: flex; gap: 10px; margin: 0 0 18px; }
+  .kick a { font-size: .76rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--orange) !important; text-decoration: none; }
+  .hero h1 { font-size: clamp(2rem, 4.6vw, 3.4rem); }
+  .meta { color: #B9C4D3; font-size: .92rem; margin-top: 20px; }
+  .author { display: flex; gap: 18px; align-items: flex-start; border-top: 3px solid var(--navy); margin-top: 48px; padding-top: 22px; }
+  .author img { border-radius: 50%; object-fit: cover; }
+  .avatar { width: 72px; height: 72px; border-radius: 50%; background: var(--navy); color: var(--white); display: grid; place-items: center; font-weight: 800; font-size: 1.3rem; flex: none; }
+  .name { font-weight: 800; font-size: 1.15rem; margin: 0; }
+  .name a { text-decoration: none; }
+  .role { color: var(--slate); margin: 2px 0 8px; }
+  .disc { font-size: .88rem; color: var(--slate); margin: 0; }
+  .note { margin-top: 32px; }
+</style>

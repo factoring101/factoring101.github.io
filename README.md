@@ -1,11 +1,72 @@
 # factoring101-site
 
-The website at factoring101.org: Factoring 101, a free educational hub about
-factoring. Built with Astro as a static site. Edited with Claude; every merge to
-`main` publishes the site.
+The website at [factoring101.org](https://factoring101.org): Factoring 101, a free,
+independent course on factoring. An Astro static site, edited with Claude.
 
-- Rules for content and brand: `CLAUDE.md`
-- What is still owed: `docs/STILL-NEEDED.md`
-- Brand colours, fonts and logo rules: `docs/brand-notes.txt`
+```
+npm install
+npm run dev      # localhost:4321
+npm run build    # astro build + the site check below
+npm run preview  # serve dist/ locally
+```
 
-The template and build setup are added in the next step.
+## Where things live
+
+Every kind of content is a folder of Markdown files. The file name becomes the URL.
+
+| What | Folder | Shows up at |
+| --- | --- | --- |
+| Contributors (name, role, affiliation, photo) | `src/content/contributors/` | `/contributors/` and every byline |
+| Posts (title, summary, date, author, types) | `src/content/posts/` | `/posts/`, the homepage and each type page |
+| Kinds of factoring | `src/content/types/` | `/factoring/` |
+| News (title, date, source, sourceUrl) | `src/content/news/` | `/news/` |
+| Events (title, start, location, organizer, url) | `src/content/events/` | `/events/` |
+| Podcast episodes | `src/content/podcast/` | `/podcast/` |
+| Basics explainers | `src/content/learn/` | `/learn/` |
+| Glossary | `src/data/glossary.js` | `/glossary/` |
+| Site-wide text, links still owed | `src/data/site.js` | everywhere |
+| Colours, fonts, shared styles | `src/styles/global.css` | everywhere |
+
+The fields each folder needs are listed in `src/content.config.ts`. A post's
+`author` is a contributor's file name, and its `types` are file names from
+`src/content/types/` (e.g. `[freight, invoice]`).
+
+### Publishing a contributor's post
+
+1. Add the contributor once: `src/content/contributors/jane-doe.md`.
+2. Add the post: `src/content/posts/my-post.md` with `author: jane-doe`.
+3. Open a pull request; merging it publishes the post.
+
+With Claude, just paste the draft and say who wrote it.
+
+## The site check
+
+`scripts/check-site.mjs` runs after every build against the real files in `dist/`
+and fails the build if a page:
+
+- has more or fewer than one `<h1>`, or no title or meta description;
+- links to a page on this site that doesn't exist;
+- names a factoring company the site must stay separate from;
+- uses a colour gradient (brand rule).
+
+Content still owed by the owner is marked with the `Placeholder` component.
+Visitors don't see it, and the build lists every outstanding item.
+
+## Rules
+
+See `CLAUDE.md`. In short: independent brand, never invent facts or numbers,
+cite sources, and education only (not advice).
+
+## Hosting
+
+GitHub Pages, from `.github/workflows/deploy.yml`. Every push to `main` builds,
+checks and publishes. Pull requests are built and checked but not published.
+
+**Now (testing):** the site lives at https://factoring101.github.io (the repo is
+named `factoring101.github.io` so it is served from the root). `robots.txt` tells
+search engines to stay away.
+
+**At launch:** set the Actions variable `SITE_URL` to `https://factoring101.org`,
+add `public/CNAME` containing `factoring101.org`, set the custom domain under
+Settings > Pages, and point the domain's DNS at GitHub Pages. The same build
+then invites search engines in.

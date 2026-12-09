@@ -1,0 +1,257 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PostCard from '../components/PostCard.astro';
+import TypeIcon from '../components/TypeIcon.astro';
+import { site, independence, contributorKinds, fmtDate } from '../data/site.js';
+import { pad } from '../data/reading.js';
+
+const types = (await getCollection('types')).sort((a, b) => a.data.order - b.data.order);
+const posts = (await getCollection('posts', ({ data }) => !data.draft)).sort((a, b) => b.data.date - a.data.date);
+const featured = posts.find((p) => p.data.featured) ?? posts[0];
+const latest = posts.filter((p) => p !== featured).slice(0, 4);
+const now = new Date();
+const events = (await getCollection('events')).filter((e) => (e.data.end ?? e.data.start) >= now).sort((a, b) => a.data.start - b.data.start).slice(0, 3);
+const news = (await getCollection('news')).sort((a, b) => b.data.date - a.data.date).slice(0, 5);
+const episodes = (await getCollection('podcast')).sort((a, b) => b.data.episode - a.data.episode);
+const lessons = (await getCollection('learn')).sort((a, b) => a.data.module - b.data.module);
+---
+<Base>
+  <!-- MASTHEAD -->
+  <section class="hero on-navy grid-bg">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Factoring 101 · An independent community</span>
+        <h1>Factoring, explained <span class="accent">by the people who do it.</span></h1>
+        <p class="lede">Posts from credible practitioners, plain-English guides to every kind of factoring, plus a podcast, news and events. All in one place, with no sales pitch.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="/community/">Join the community <span class="arrow">→</span></a>
+          <a class="btn btn-ghost" href="/community/#write">Write for Factoring 101</a>
+        </div>
+      </div>
+      <a class="syllabus" href="/learn/" aria-label="Read the factoring basics">
+        <div class="syl-top">
+          <span class="code">FCT&nbsp;101</span>
+          <span class="term">The basics</span>
+        </div>
+        <p class="syl-title">Introduction to Factoring</p>
+        <ol>
+          {lessons.map((l) => (
+            <li><span class="n">{pad(l.data.module)}</span><span class="t">{l.data.title}</span></li>
+          ))}
+        </ol>
+        <div class="syl-foot"><span>{lessons.length} short reads</span><span class="go">Start reading →</span></div>
+      </a>
+    </div>
+  </section>
+
+  <!-- POSTS -->
+  <section class="section">
+    <div class="wrap">
+      <div class="rule-head"><h2>From the community</h2><a href="/posts/">All posts →</a></div>
+      {featured ? (
+        <div class="posts-grid">
+          <div class="feature"><PostCard post={featured} big /></div>
+          <div class="side">{latest.map((p) => <PostCard post={p} />)}</div>
+        </div>
+      ) : (
+        <div class="founding">
+          <div class="f-copy">
+            <span class="kicker">Now inviting</span>
+            <h3>Founding contributors</h3>
+            <p>The first posts on Factoring 101 will come from people who work with factoring every day. If that's you, your byline could be one of the first.</p>
+            <a class="btn btn-primary" href="/community/#write">Write for us <span class="arrow">→</span></a>
+          </div>
+          <div class="f-slots">
+            {contributorKinds.map((k) => (
+              <div class="slot">
+                <span class="avatar-empty" aria-hidden="true">+</span>
+                <span class="kicker">{k.title}</span>
+                <p>{k.body}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <!-- TYPES -->
+  <section class="section section-gray">
+    <div class="wrap">
+      <div class="rule-head"><h2>Every kind of factoring, explained</h2><a href="/factoring/">See all →</a></div>
+      <div class="types">
+        {types.map((t) => (
+          <a class="card type" href={`/factoring/${t.id}/`}>
+            <span class="ticon"><TypeIcon id={t.id} /></span>
+            <h3>{t.data.title}</h3>
+            <p>{t.data.summary}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- PODCAST + EVENTS -->
+  <section class="section">
+    <div class="wrap duo">
+      <div class="pod on-navy grid-bg">
+        <span class="eyebrow">Podcast</span>
+        {episodes.length ? (
+          <>
+            <h2>EP {pad(episodes[0].data.episode)}: {episodes[0].data.title}</h2>
+            <p>{episodes[0].data.summary}</p>
+            <a class="btn btn-primary" href="/podcast/">Listen <span class="arrow">→</span></a>
+          </>
+        ) : (
+          <>
+            <h2>The Factoring 101 podcast</h2>
+            <p>Conversations with the people behind the deals: owners, underwriters, attorneys and more. Episode 001 is in the works.</p>
+            <a class="btn btn-ghost" href="/community/#speak">Suggest a guest</a>
+          </>
+        )}
+        <div class="wave" aria-hidden="true">
+          {Array.from({ length: 40 }).map((_, i) => <span style={`--i:${i};--h:${22 + ((i * 37 + 11) % 78)}%`}></span>)}
+        </div>
+      </div>
+      <div>
+        <div class="rule-head"><h2>Events</h2><a href="/events/">Calendar →</a></div>
+        {events.length ? (
+          <ul class="events">
+            {events.map((e) => (
+              <li>
+                <span class="date"><strong>{e.data.start.toLocaleDateString('en-US', { day: 'numeric', timeZone: 'UTC' })}</strong>{e.data.start.toLocaleDateString('en-US', { month: 'short', timeZone: 'UTC' })}</span>
+                <span><a href={e.data.url} rel="noopener">{e.data.title}</a><br /><small>{e.data.location} · {e.data.organizer}</small></span>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <div class="slot">
+            <span class="kicker">Calendar opening soon</span>
+            <p>Conferences, webinars and meetups for the factoring industry will be listed here, along with our own community events.</p>
+            <a href="/community/#events">Tell us about an event →</a>
+          </div>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWS + BASICS -->
+  <section class="section section-gray">
+    <div class="wrap duo">
+      <div>
+        <div class="rule-head"><h2>News</h2><a href="/news/">All news →</a></div>
+        {news.length ? (
+          <ul class="news">
+            {news.map((n) => (
+              <li><a href={n.data.sourceUrl} rel="noopener">{n.data.title}</a><small>{n.data.source} · {fmtDate(n.data.date)}</small></li>
+            ))}
+          </ul>
+        ) : (
+          <div class="slot">
+            <span class="kicker">News roundup</span>
+            <p>Industry news, rule changes and market moves, with a link to every original source. The first roundup is coming soon.</p>
+          </div>
+        )}
+      </div>
+      <div>
+        <div class="rule-head"><h2>New to factoring?</h2><a href="/learn/">The basics →</a></div>
+        <ol class="basics">
+          {lessons.map((l) => (
+            <li><a href={`/learn/${l.id}/`}><span class="n">{pad(l.data.module)}</span>{l.data.title}</a></li>
+          ))}
+        </ol>
+        <p class="tools"><a href="/glossary/">Glossary</a> · <a href="/tools/true-cost/">True cost calculator</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- JOIN -->
+  <section class="section join on-navy grid-bg">
+    <div class="wrap join-grid">
+      <div>
+        <span class="eyebrow">Join</span>
+        <h2>Bring what you know about factoring.</h2>
+        <p class="lede">Write a post, come on the podcast, share an event or just follow along. Factoring 101 is built by the people who use it.</p>
+      </div>
+      <div class="join-actions">
+        <a class="btn btn-primary" href="/community/">Join the community <span class="arrow">→</span></a>
+        <p class="indep">{independence}</p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { padding: clamp(56px, 7vw, 96px) 0; }
+  .hero-grid { display: grid; grid-template-columns: 1.25fr .75fr; gap: clamp(32px, 6vw, 72px); align-items: center; }
+  .hero h1 { margin: 18px 0 22px; font-size: clamp(2.4rem, 5.2vw, 4.4rem); }
+  .accent { color: var(--orange); }
+  .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 30px; }
+
+  .syllabus { display: block; text-decoration: none; background: var(--white); color: var(--navy) !important; border-radius: 18px; padding: 26px 26px 20px; box-shadow: 0 30px 60px rgba(0,0,0,.35); transform: rotate(1.6deg); transition: transform .25s ease; }
+  .syllabus:hover { transform: rotate(0deg) translateY(-4px); }
+  .syl-top { display: flex; justify-content: space-between; align-items: center; }
+  .code { background: var(--orange); color: var(--navy); font-weight: 800; padding: 6px 10px; border-radius: 8px; font-size: .9rem; letter-spacing: .02em; }
+  .term { font-size: .78rem; text-transform: uppercase; letter-spacing: .14em; color: var(--slate); font-weight: 700; }
+  .syl-title { font-size: 1.45rem; font-weight: 800; letter-spacing: -0.025em; margin: 16px 0 12px; }
+  .syllabus ol { list-style: none; margin: 0; padding: 0; }
+  .syllabus li { display: flex; gap: 14px; padding: 10px 0; border-top: 1px solid var(--line); font-size: .96rem; font-weight: 500; }
+  .syllabus .n { color: #C2410C; font-weight: 800; font-variant-numeric: tabular-nums; min-width: 22px; }
+  .syl-foot { display: flex; justify-content: space-between; border-top: 2px solid var(--navy); margin-top: 6px; padding-top: 14px; font-size: .88rem; color: var(--slate); }
+  .go { color: var(--navy); font-weight: 700; }
+
+  .posts-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; }
+  .side { display: grid; gap: 0; }
+  .founding { display: grid; grid-template-columns: .9fr 1.6fr; gap: 32px; align-items: stretch; }
+  .f-copy h3 { font-size: clamp(1.8rem, 3vw, 2.5rem); letter-spacing: -0.03em; margin: 10px 0 12px; }
+  .f-copy p { color: var(--slate); margin-bottom: 24px; }
+  .f-slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .avatar-empty { width: 52px; height: 52px; border-radius: 50%; border: 2px dashed var(--slate); display: grid; place-items: center; color: var(--slate); font-size: 1.5rem; font-weight: 300; margin-bottom: 6px; }
+
+  .types { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .type { display: flex !important; flex-direction: column; gap: 6px; }
+  .ticon { width: 48px; height: 48px; border-radius: 12px; background: var(--navy); color: var(--orange); display: grid; place-items: center; margin-bottom: 10px; }
+  .type h3 { margin: 0; }
+  .type p { color: var(--slate); font-size: .96rem; margin: 0; }
+  .type:hover .ticon { background: var(--orange); color: var(--navy); }
+
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+  .pod { border-radius: 20px; padding: 36px; position: relative; overflow: hidden; }
+  .pod h2 { margin: 14px 0 12px; font-size: clamp(1.6rem, 2.6vw, 2.2rem); }
+  .pod p { color: #C9D2DE; max-width: 46ch; margin-bottom: 24px; }
+  .wave { display: flex; align-items: center; gap: 4px; height: 90px; margin-top: 34px; }
+  .wave span { flex: 1; border-radius: 3px; background: var(--white); opacity: .8; height: var(--h); animation: bob 1.8s ease-in-out infinite alternate; animation-delay: calc(var(--i) * -0.11s); }
+  .wave span:nth-child(5n+2) { background: var(--orange); opacity: 1; }
+  @keyframes bob { to { transform: scaleY(.45); } }
+  @media (prefers-reduced-motion: reduce) { .wave span { animation: none; } }
+
+  .events { list-style: none; margin: 0; padding: 0; }
+  .events li { display: flex; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .date { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 12px; background: var(--gray); font-size: .78rem; text-transform: uppercase; font-weight: 700; color: var(--slate); line-height: 1.05; flex: none; }
+  .date strong { font-size: 1.3rem; color: var(--navy); }
+  .news { list-style: none; margin: 0; padding: 0; }
+  .news li { display: grid; gap: 4px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .news a { font-weight: 700; text-decoration: none; }
+  .news a:hover { text-decoration: underline; text-decoration-color: var(--orange); }
+  small { color: var(--slate); font-size: .85rem; }
+
+  .basics { list-style: none; margin: 0; padding: 0; }
+  .basics a { display: flex; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--line); text-decoration: none; font-weight: 600; }
+  .basics a:hover { color: #C2410C; }
+  .basics .n { color: #C2410C; font-weight: 800; font-variant-numeric: tabular-nums; min-width: 24px; }
+  .tools { margin-top: 18px; font-weight: 600; }
+
+  .join-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 48px; align-items: end; }
+  .join h2 { margin: 14px 0 14px; }
+  .join-actions .indep { color: #B9C4D3; font-size: .9rem; margin-top: 22px; }
+
+  @media (max-width: 1000px) {
+    .hero-grid, .duo, .join-grid, .posts-grid, .founding { grid-template-columns: 1fr; }
+    .syllabus { transform: none; max-width: 520px; }
+    .types { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 640px) {
+    .types, .f-slots { grid-template-columns: 1fr; }
+  }
+</style>

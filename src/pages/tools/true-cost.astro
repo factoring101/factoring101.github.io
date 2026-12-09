@@ -1,0 +1,121 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+<Base title="True cost calculator" description="Turn a factoring quote into a yearly cost you can compare with a loan. Free, private, runs in your browser.">
+  <section class="page-hero on-navy grid-bg">
+    <div class="wrap">
+      <span class="eyebrow">Free tool</span>
+      <h1>True cost calculator</h1>
+      <p class="lede">Enter the numbers from a real quote. We'll show the cash you get, what you pay, and the yearly cost on the money you actually received. Nothing you type leaves your browser.</p>
+    </div>
+  </section>
+
+  <section class="section section-gray">
+    <div class="wrap calc">
+      <form id="calc" class="card inputs" novalidate>
+        <h2>Your quote</h2>
+        <label>Invoice amount
+          <span class="field"><span class="pre">$</span><input name="invoice" inputmode="decimal" placeholder="Invoice total" /></span>
+        </label>
+        <label>Advance rate
+          <span class="field"><input name="advance" inputmode="decimal" placeholder="From the quote" /><span class="post">%</span></span>
+          <small>The share of the invoice paid to you up front.</small>
+        </label>
+        <label>Factoring fee
+          <span class="field"><input name="fee" inputmode="decimal" placeholder="From the quote" /><span class="post">%</span></span>
+          <small>If the fee grows over time, enter the total for the days below.</small>
+        </label>
+        <fieldset>
+          <legend>The fee is charged on</legend>
+          <label class="radio"><input type="radio" name="basis" value="invoice" checked /> the invoice amount</label>
+          <label class="radio"><input type="radio" name="basis" value="advance" /> the advance</label>
+        </fieldset>
+        <label>Days until your customer pays
+          <span class="field"><input name="days" inputmode="numeric" placeholder="Your customer's usual days" /><span class="post">days</span></span>
+        </label>
+        <label>Other fees for this invoice
+          <span class="field"><span class="pre">$</span><input name="other" inputmode="decimal" placeholder="0" /></span>
+          <small>For example, wire or transfer fees, or credit-check charges.</small>
+        </label>
+      </form>
+
+      <div class="card results on-navy" aria-live="polite">
+        <h2>What it really costs</h2>
+        <div id="empty" class="hint">Fill in the invoice, advance rate, fee and days to see your results.</div>
+        <div id="out" hidden>
+          <dl class="rows">
+            <div><dt>Cash to you up front</dt><dd id="r-adv"></dd></div>
+            <div><dt>Total fees</dt><dd id="r-fees"></dd></div>
+            <div><dt>Paid to you when the customer pays</dt><dd id="r-rest"></dd></div>
+            <div><dt>Total you receive</dt><dd id="r-total"></dd></div>
+          </dl>
+          <div class="apr">
+            <span>Estimated yearly cost on the cash you received</span>
+            <strong id="r-apr"></strong>
+          </div>
+          <p class="fine">Formula: (total fees ÷ cash advanced) × (365 ÷ days). This is a simple estimate for comparing offers, not an official APR. Real contracts may add minimums, reserves or other terms.</p>
+        </div>
+      </div>
+    </div>
+    <div class="wrap"><p class="note">General education only, not financial advice. To learn how fees work, read <a href="/learn/understanding-the-cost/">Basics 07</a>.</p></div>
+  </section>
+</Base>
+
+<script>
+  const form = document.getElementById('calc') as HTMLFormElement;
+  const $ = (id: string) => document.getElementById(id)!;
+  const money = (n: number) => n.toLocaleString('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 2 });
+  const num = (name: string) => {
+    const v = (form.elements.namedItem(name) as HTMLInputElement).value.replace(/[$,%\s]/g, '');
+    return v === '' ? NaN : Number(v);
+  };
+  function update() {
+    const invoice = num('invoice'), advRate = num('advance'), feeRate = num('fee'), days = num('days');
+    const other = isNaN(num('other')) ? 0 : num('other');
+    const basis = (form.querySelector('input[name=basis]:checked') as HTMLInputElement).value;
+    const ok = invoice > 0 && advRate > 0 && advRate <= 100 && feeRate >= 0 && days > 0;
+    $('empty').hidden = ok; $('out').hidden = !ok;
+    if (!ok) return;
+    const advance = invoice * advRate / 100;
+    const fee = (basis === 'invoice' ? invoice : advance) * feeRate / 100;
+    const fees = fee + other;
+    const rest = invoice - advance - fees;
+    const apr = (fees / advance) * (365 / days) * 100;
+    $('r-adv').textContent = money(advance);
+    $('r-fees').textContent = money(fees);
+    $('r-rest').textContent = money(rest);
+    $('r-total').textContent = money(advance + rest);
+    $('r-apr').textContent = apr.toLocaleString('en-US', { maximumFractionDigits: 1 }) + '%';
+  }
+  form.addEventListener('input', update);
+  form.addEventListener('change', update);
+</script>
+
+<style>
+  .calc { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+  .inputs, .results { padding: 32px; }
+  .inputs h2, .results h2 { font-size: 1.4rem; }
+  label { display: grid; gap: 6px; font-weight: 600; margin-bottom: 18px; }
+  small { font-weight: 400; color: var(--slate); font-size: .85rem; }
+  .field { display: flex; align-items: center; border: 1.5px solid var(--line); border-radius: 10px; background: var(--white); overflow: hidden; }
+  .field:focus-within { border-color: var(--orange); box-shadow: 0 0 0 3px rgba(255,107,53,.18); }
+  .field input { flex: 1; border: 0; padding: 12px 14px; font: inherit; font-size: 1.05rem; min-width: 0; color: var(--navy); }
+  .field input:focus { outline: none; }
+  .pre, .post { padding: 0 12px; color: var(--slate); font-weight: 600; }
+  fieldset { border: 0; padding: 0; margin: 0 0 18px; }
+  legend { font-weight: 600; margin-bottom: 6px; }
+  .radio { display: flex; gap: 8px; align-items: center; font-weight: 500; margin: 4px 0; }
+  .radio input { accent-color: var(--orange); width: 18px; height: 18px; }
+  .results { position: sticky; top: 90px; border: 0; }
+  .hint { color: #C9D2DE; border: 1px dashed rgba(255,255,255,.3); border-radius: 10px; padding: 20px; }
+  .rows { margin: 0; }
+  .rows div { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,.12); }
+  dt { color: #C9D2DE; }
+  dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .apr { margin-top: 24px; background: var(--navy-2); border-radius: 12px; padding: 20px; display: grid; gap: 6px; }
+  .apr span { color: #C9D2DE; font-size: .92rem; }
+  .apr strong { font-size: 2.8rem; font-weight: 800; letter-spacing: -0.04em; color: var(--orange); line-height: 1.05; }
+  .fine { font-size: .82rem; color: #B9C4D3; margin: 16px 0 0; }
+  .note { margin-top: 24px; }
+  @media (max-width: 860px) { .calc { grid-template-columns: 1fr; } .results { position: static; } }
+</style>

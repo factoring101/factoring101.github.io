@@ -1,0 +1,14 @@
+---
+// The wordmark, drawn in HTML so it stays sharp and uses the site font.
+// "Factoring" in navy (or white on dark) + white "101" in the orange badge.
+interface Props { light?: boolean; size?: number }
+const { light = false, size = 22 } = Astro.props;
+---
+<span class:list={['logo', { light }]} style={`--s:${size}px`}>
+  <span class="word">Factoring</span><span class="badge">101</span>
+</span>
+<style>
+  .logo { display: inline-flex; align-items: center; gap: .28em; font-size: var(--s); font-weight: 800; letter-spacing: -0.035em; line-height: 1; color: var(--navy); white-space: nowrap; }
+  .logo.light { color: var(--white); }
+  .badge { background: var(--orange); color: var(--white); border-radius: .22em; padding: .14em .3em .16em; letter-spacing: -0.02em; }
+</style>

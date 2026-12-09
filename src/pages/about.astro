@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import Placeholder from '../components/Placeholder.astro';
+import { independence, site } from '../data/site.js';
+---
+<Base title="About" description="Why Factoring 101 exists, how it stays independent, and who it's for.">
+  <section class="page-hero on-navy grid-bg">
+    <div class="wrap">
+      <span class="eyebrow">About</span>
+      <h1>Why Factoring 101 exists</h1>
+      <p class="lede">Most information about factoring comes from companies selling it. Factoring 101 is a place where people who know the industry explain it honestly, in plain English.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="narrow prose">
+      <h2>What's here</h2>
+      <ul>
+        <li><a href="/posts/">Posts</a> from <a href="/contributors/">contributors</a> with real experience.</li>
+        <li>A guide to <a href="/factoring/">every kind of factoring</a>, plus <a href="/learn/">the basics</a> for beginners.</li>
+        <li>A <a href="/podcast/">podcast</a>, <a href="/news/">news</a> and an <a href="/events/">events calendar</a>.</li>
+        <li>Free tools: a <a href="/glossary/">glossary</a> and a <a href="/tools/true-cost/">true cost calculator</a>.</li>
+      </ul>
+
+      <h2>How we stay independent</h2>
+      <p>{independence}</p>
+      <p>Every contributor follows our <a href="/community/#guidelines">guidelines</a>: educate, don't sell; disclose affiliations; cite sources. If you spot a mistake, we want to fix it.</p>
+
+      {site.about ? <><h2>Who runs it</h2><p>{site.about}</p></> : <Placeholder need="About: who runs Factoring 101 and why (a few sentences from the owner), set site.about in src/data/site.js" />}
+
+      {site.email ? <><h2>Contact</h2><p><a href={`mailto:${site.email}`}>{site.email}</a></p></> : <Placeholder need="Contact email for the site, set site.email in src/data/site.js" />}
+    </div>
+  </section>
+</Base>

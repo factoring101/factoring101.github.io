@@ -1,0 +1,51 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { fmtDate } from '../data/site.js';
+const news = (await getCollection('news')).sort((a, b) => b.data.date - a.data.date);
+const withTypes = await Promise.all(news.map(async (n) => ({ n, types: await Promise.all(n.data.types.map((t) => getEntry(t))) })));
+---
+<Base title="News" description="Factoring industry news, rule changes and market moves, each linked to its original source.">
+  <section class="page-hero on-navy grid-bg">
+    <div class="wrap">
+      <span class="eyebrow">News</span>
+      <h1>Factoring news</h1>
+      <p class="lede">Industry news, rule changes and market moves, with a link to every original source.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="narrow">
+      {news.length ? (
+        <ul class="news">
+          {withTypes.map(({ n, types }) => (
+            <li>
+              <span class="when">{fmtDate(n.data.date)}</span>
+              <div>
+                {types.length > 0 && <span class="kicker">{types.map((t) => t.data.short).join(' · ')}</span>}
+                <h2><a href={n.data.sourceUrl} rel="noopener">{n.data.title}</a></h2>
+                <p class="src">Source: {n.data.source}</p>
+                {n.body && <p>{n.body}</p>}
+              </div>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <div class="slot">
+          <span class="kicker">First roundup coming soon</span>
+          <p>Spotted something the factoring world should know about? Send it in and we'll credit you.</p>
+          <a href="/community/#news">Send us a story →</a>
+        </div>
+      )}
+    </div>
+  </section>
+</Base>
+<style>
+  .news { list-style: none; margin: 0; padding: 0; border-top: 3px solid var(--navy); }
+  .news li { display: grid; grid-template-columns: 110px 1fr; gap: 20px; padding: 22px 0; border-bottom: 1px solid var(--line); }
+  .when { font-size: .85rem; color: var(--slate); font-weight: 600; padding-top: 4px; }
+  .news h2 { font-size: 1.2rem; margin: 4px 0; }
+  .news h2 a { text-decoration: none; }
+  .news h2 a:hover { text-decoration: underline; text-decoration-color: var(--orange); }
+  .src { font-size: .85rem; color: var(--slate); margin: 0 0 6px; }
+  @media (max-width: 600px) { .news li { grid-template-columns: 1fr; gap: 4px; } }
+</style>
