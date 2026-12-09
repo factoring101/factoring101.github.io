@@ -1,0 +1,60 @@
+---
+import { howItWorks } from '../data/site.js';
+---
+<div class="flow" role="list">
+  <div class="track" aria-hidden="true"><span class="pulse"></span></div>
+  {howItWorks.map((s) => (
+    <div class="step" role="listitem">
+      <span class="num">{s.n}</span>
+      <h3>{s.title}</h3>
+      <p>{s.body}</p>
+    </div>
+  ))}
+</div>
+
+<div class="split" aria-label="How the invoice value is divided">
+  <p class="split-label">Where the invoice money goes <span>(shapes are illustrative, not to scale)</span></p>
+  <div class="bar">
+    <div class="seg adv"><strong>Advance</strong><span>paid to you up front</span></div>
+    <div class="seg res"><strong>Reserve</strong><span>held until your customer pays</span></div>
+  </div>
+  <div class="bar bar-2">
+    <div class="seg ghost"></div>
+    <div class="seg fee"><strong>Fee</strong></div>
+    <div class="seg reb"><strong>Back to you</strong></div>
+  </div>
+</div>
+
+<style>
+  .flow { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .track { position: absolute; left: 30px; right: 30px; top: 29px; height: 2px; background: var(--line); overflow: hidden; }
+  .pulse { position: absolute; top: -3px; left: 0; width: 80px; height: 8px; border-radius: 8px; background: var(--orange); animation: travel 4.5s cubic-bezier(.65,0,.35,1) infinite; }
+  @keyframes travel { from { transform: translateX(-90px); } to { transform: translateX(calc(100vw)); } }
+  .step { position: relative; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+  .num { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; background: var(--navy); color: var(--white); font-weight: 800; font-size: .95rem; margin-bottom: 18px; position: relative; z-index: 1; }
+  .step:first-child .num { background: var(--orange); color: var(--navy); }
+  .step p { color: var(--slate); margin: 0; font-size: .98rem; }
+
+  .split { margin-top: 48px; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+  .split-label { font-weight: 700; margin-bottom: 14px; }
+  .split-label span { font-weight: 400; color: var(--slate); font-size: .9rem; }
+  .bar { display: grid; grid-template-columns: 4fr 1fr; gap: 6px; }
+  .bar-2 { grid-template-columns: 4fr .35fr .65fr; margin-top: 6px; }
+  .seg { border-radius: 8px; padding: 12px 14px; min-height: 58px; display: flex; flex-direction: column; justify-content: center; font-size: .9rem; line-height: 1.3; }
+  .seg span { font-size: .82rem; opacity: .85; }
+  .adv { background: var(--navy); color: var(--white); }
+  .res { background: var(--gray); border: 1px dashed var(--slate); }
+  .ghost { visibility: hidden; }
+  .fee { background: var(--orange); color: var(--navy); padding: 12px 8px; }
+  .reb { background: #E3E8EF; }
+  @media (max-width: 900px) {
+    .flow { grid-template-columns: 1fr 1fr; }
+    .track { display: none; }
+  }
+  @media (max-width: 560px) {
+    .flow { grid-template-columns: 1fr; }
+    .bar, .bar-2 { grid-template-columns: 1fr; }
+    .ghost { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { .pulse { animation: none; display: none; } }
+</style>

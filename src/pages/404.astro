@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Page not found" description="That page doesn't exist on Factoring 101.">
+  <section class="section">
+    <div class="narrow center">
+      <p class="code">404</p>
+      <h1>This page went unpaid.</h1>
+      <p class="lede">We couldn't find what you were looking for. Try the course or the glossary instead.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="/learn/">Go to the course <span class="arrow">→</span></a>
+        <a class="btn btn-ghost" href="/">Home</a>
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .center { text-align: center; }
+  .code { display: inline-block; background: var(--orange); color: var(--navy); font-weight: 800; font-size: 2rem; padding: 6px 18px; border-radius: 12px; }
+  h1 { font-size: clamp(2rem, 5vw, 3.4rem); margin-top: 20px; }
+  .lede { margin-inline: auto; }
+  .actions { display: flex; gap: 12px; justify-content: center; margin-top: 28px; }
+</style>

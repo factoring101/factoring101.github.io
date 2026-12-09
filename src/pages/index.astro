@@ -1,0 +1,244 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import HowItWorks from '../components/HowItWorks.astro';
+import { glossary } from '../data/glossary.js';
+import { independence } from '../data/site.js';
+import { minutes, pad } from '../data/reading.js';
+
+const lessons = (await getCollection('learn')).sort((a, b) => a.data.module - b.data.module);
+const totalMin = lessons.reduce((t, l) => t + minutes(l.body), 0);
+const articles = (await getCollection('articles', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf()).slice(0, 3);
+const terms = glossary.slice(0, 12);
+---
+<Base>
+  <!-- HERO -->
+  <section class="hero on-navy grid-bg">
+    <div class="wrap hero-grid">
+      <div class="copy">
+        <span class="eyebrow">A free, independent course</span>
+        <h1>Factoring,<br /><span class="accent">explained.</span></h1>
+        <p class="lede">Plain-English lessons on invoice factoring and the rest of the family: how it works, what it really costs, and the questions worth asking before you sign.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="/learn/what-is-factoring/">Start Lesson 01 <span class="arrow">→</span></a>
+          <a class="btn btn-ghost" href="/glossary/">Browse the glossary</a>
+        </div>
+        <ul class="facts">
+          <li><strong>{lessons.length}</strong> lessons</li>
+          <li><strong>~{totalMin}</strong> min total</li>
+          <li><strong>0</strong> sales pitches</li>
+        </ul>
+      </div>
+
+      <a class="syllabus" href="/learn/" aria-label="See the full course syllabus">
+        <div class="syl-top">
+          <span class="code">FCT&nbsp;101</span>
+          <span class="term">Syllabus</span>
+        </div>
+        <p class="syl-title">Introduction to Factoring</p>
+        <ol>
+          {lessons.map((l) => (
+            <li><span class="n">{pad(l.data.module)}</span><span class="t">{l.data.title}</span></li>
+          ))}
+        </ol>
+        <div class="syl-foot"><span>Self-paced · Free</span><span class="go">View syllabus →</span></div>
+      </a>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="section section-gray">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">In 60 seconds</span>
+          <h2>How invoice factoring works</h2>
+        </div>
+        <a href="/learn/how-a-deal-works/">The full walkthrough →</a>
+      </div>
+      <HowItWorks />
+    </div>
+  </section>
+
+  <!-- LESSONS -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">The course</span>
+          <h2>Start at 01. Stop when you know enough.</h2>
+        </div>
+        <a href="/learn/">All lessons →</a>
+      </div>
+      <div class="lessons">
+        {lessons.map((l) => (
+          <a class="card lesson" href={`/learn/${l.id}/`}>
+            <span class="big">{pad(l.data.module)}</span>
+            <h3>{l.data.title}</h3>
+            <p>{l.data.summary}</p>
+            <span class="meta">{minutes(l.body)} min read</span>
+          </a>
+        ))}
+        {lessons.length % 3 !== 0 && (
+          <a class="card finish" href="/learn/what-is-factoring/" style={`grid-column: span ${3 - (lessons.length % 3)}`}>
+            <span class="eyebrow">About {totalMin} minutes, start to finish</span>
+            <p class="finish-t">New to factoring? Start at Lesson 01 and you'll know the essentials before your coffee gets cold.</p>
+            <span class="btn btn-primary">Start Lesson 01 <span class="arrow">→</span></span>
+          </a>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <!-- TOOL + GLOSSARY -->
+  <section class="section section-gray">
+    <div class="wrap duo">
+      <a class="card tool on-navy" href="/tools/true-cost/">
+        <span class="eyebrow">Free tool</span>
+        <h2>What does that quote <em>really</em> cost?</h2>
+        <p>Enter the fee, the advance and how long your customer takes to pay. The calculator turns it into a yearly cost you can compare with a loan, and nothing leaves your browser.</p>
+        <span class="btn btn-primary">Open the calculator <span class="arrow">→</span></span>
+        <div class="formula" aria-hidden="true">
+          <span>fees</span><span class="op">÷</span><span>cash</span><span class="op">×</span><span>365 / days</span>
+        </div>
+      </a>
+      <div class="card words">
+        <span class="eyebrow">Words you'll hear</span>
+        <h2>Speak fluent factor</h2>
+        <ul class="chips">
+          {terms.map((t) => (
+            <li><a class="chip" href={`/glossary/#${t.term.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')}`}>{t.term}</a></li>
+          ))}
+        </ul>
+        <a href="/glossary/">Full glossary ({glossary.length} terms) →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ARTICLES -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Articles</span>
+          <h2>Deeper dives</h2>
+        </div>
+        <a href="/articles/">All articles →</a>
+      </div>
+      {articles.length ? (
+        <div class="lessons">
+          {articles.map((a) => (
+            <a class="card lesson" href={`/articles/${a.id}/`}>
+              <span class="meta">{a.data.date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</span>
+              <h3>{a.data.title}</h3>
+              <p>{a.data.summary}</p>
+            </a>
+          ))}
+        </div>
+      ) : (
+        <div class="empty">
+          <p><strong>The first articles are being written.</strong> Until then, the course covers the essentials.</p>
+          <a class="btn btn-ghost" href="/learn/">Go to the course</a>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <!-- PODCAST -->
+  <section class="section on-navy grid-bg podcast">
+    <div class="wrap pod-grid">
+      <div>
+        <span class="eyebrow">Podcast</span>
+        <h2>The Factoring 101 podcast is coming.</h2>
+        <p class="lede">Short conversations that make factoring make sense. New episodes will show up here.</p>
+        <a class="btn btn-ghost" href="/podcast/">Podcast page</a>
+      </div>
+      <div class="wave" aria-hidden="true">
+        {Array.from({ length: 36 }).map((_, i) => <span style={`--i:${i};--h:${22 + ((i * 37 + 11) % 78)}%`}></span>)}
+      </div>
+    </div>
+  </section>
+
+  <!-- INDEPENDENCE -->
+  <section class="section-sm">
+    <div class="wrap indep">
+      <span class="seal" aria-hidden="true">101</span>
+      <p><strong>No pitch, no referrals.</strong> {independence}</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { padding: clamp(56px, 8vw, 104px) 0 clamp(64px, 9vw, 120px); overflow: hidden; }
+  .hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(32px, 6vw, 80px); align-items: center; }
+  .hero h1 { margin: 18px 0 22px; }
+  .accent { color: var(--orange); }
+  .actions { display: flex; gap: 12px; flex-wrap: wrap; margin: 30px 0 36px; }
+  .facts { display: flex; gap: 28px; list-style: none; padding: 0; margin: 0; color: #B9C4D3; font-size: .95rem; flex-wrap: wrap; }
+  .facts strong { color: var(--white); font-size: 1.35rem; font-weight: 800; margin-right: 4px; }
+
+  .syllabus { display: block; text-decoration: none; background: var(--white); color: var(--navy); border-radius: 18px; padding: 26px 26px 20px; box-shadow: 0 30px 60px rgba(0,0,0,.35); transform: rotate(1.6deg); transition: transform .25s ease; }
+  .syllabus:hover { transform: rotate(0deg) translateY(-4px); }
+  .syl-top { display: flex; justify-content: space-between; align-items: center; }
+  .code { background: var(--orange); color: var(--navy); font-weight: 800; padding: 6px 10px; border-radius: 8px; font-size: .9rem; letter-spacing: .02em; }
+  .term { font-size: .78rem; text-transform: uppercase; letter-spacing: .14em; color: var(--slate); font-weight: 700; }
+  .syl-title { font-size: 1.45rem; font-weight: 800; letter-spacing: -0.025em; margin: 16px 0 12px; }
+  .syllabus ol { list-style: none; margin: 0; padding: 0; }
+  .syllabus li { display: flex; gap: 14px; padding: 10px 0; border-top: 1px solid var(--line); font-size: .96rem; font-weight: 500; }
+  .syllabus .n { color: var(--orange); font-weight: 800; font-variant-numeric: tabular-nums; min-width: 22px; }
+  .syl-foot { display: flex; justify-content: space-between; border-top: 2px solid var(--navy); margin-top: 6px; padding-top: 14px; font-size: .88rem; color: var(--slate); }
+  .go { color: var(--navy); font-weight: 700; }
+
+  .lessons { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .lesson { display: flex !important; flex-direction: column; min-height: 230px; }
+  .lesson .big { font-size: 3rem; font-weight: 800; letter-spacing: -0.05em; color: var(--orange); line-height: 1; margin-bottom: 18px; }
+  .lesson p { color: var(--slate); font-size: .98rem; }
+  .lesson .meta { margin-top: auto; font-size: .85rem; font-weight: 600; color: var(--slate); }
+  .lesson:hover h3 { text-decoration: underline; text-decoration-color: var(--orange); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+
+  .finish { background: var(--navy); color: var(--white); border: 0; display: flex !important; flex-direction: column; justify-content: space-between; gap: 18px; padding: 32px; }
+  .finish .eyebrow { color: #B9C4D3; }
+  .finish-t { font-size: clamp(1.3rem, 2.2vw, 1.75rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1.25; max-width: 28ch; margin: 0; }
+  .finish .btn { align-self: flex-start; }
+  .duo { display: grid; grid-template-columns: 1.1fr .9fr; gap: 20px; }
+  .tool { padding: 36px; border: 0; background: var(--navy); color: var(--white); position: relative; overflow: hidden; }
+  .tool h2 { margin-top: 14px; }
+  .tool em { color: var(--orange); font-style: normal; }
+  .tool p { color: #C9D2DE; max-width: 48ch; margin-bottom: 26px; }
+  .formula { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 34px; font-weight: 700; font-size: .9rem; }
+  .formula span { border: 1px solid rgba(255,255,255,.2); padding: 8px 12px; border-radius: 8px; }
+  .formula .op { border: 0; color: var(--orange); padding: 8px 0; }
+  .words { padding: 36px; }
+  .words h2 { margin-top: 14px; }
+  .chips { list-style: none; padding: 0; margin: 6px 0 24px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips .chip { text-decoration: none; }
+  .chips .chip:hover { border-color: var(--orange); }
+
+  .empty { border: 2px dashed var(--line); border-radius: var(--radius); padding: 36px; display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+  .empty p { margin: 0; color: var(--slate); }
+  .empty strong { color: var(--navy); }
+
+  .pod-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+  .pod-grid h2 { margin-top: 14px; }
+  .pod-grid .lede { margin-bottom: 28px; }
+  .wave { display: flex; align-items: center; gap: 5px; height: 160px; }
+  .wave span { flex: 1; border-radius: 4px; background: var(--white); opacity: .85; height: var(--h); animation: bob 1.8s ease-in-out infinite alternate; animation-delay: calc(var(--i) * -0.11s); }
+  .wave span:nth-child(5n+2) { background: var(--orange); opacity: 1; }
+  @keyframes bob { to { transform: scaleY(.45); } }
+  @media (prefers-reduced-motion: reduce) { .wave span { animation: none; } }
+
+  .section-sm { padding: 40px 0; border-bottom: 1px solid var(--line); }
+  .indep { display: flex; gap: 18px; align-items: center; }
+  .indep p { margin: 0; color: var(--slate); }
+  .indep strong { color: var(--navy); }
+  .seal { flex: none; width: 54px; height: 54px; border-radius: 14px; background: var(--orange); color: var(--white); font-weight: 800; display: grid; place-items: center; letter-spacing: -0.02em; }
+
+  @media (max-width: 980px) {
+    .hero-grid, .duo, .pod-grid { grid-template-columns: 1fr; }
+    .syllabus { transform: none; max-width: 520px; }
+    .lessons { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 980px) { .finish { grid-column: auto !important; } }
+  @media (max-width: 620px) { .lessons { grid-template-columns: 1fr; } .wave { height: 100px; } }
+</style>

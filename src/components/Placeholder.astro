@@ -1,0 +1,12 @@
+---
+// Marks content that is still owed. Renders nothing for visitors unless the site
+// is built with SHOW_PLACEHOLDERS=1, but always leaves a marker the build check lists.
+interface Props { need: string }
+const { need } = Astro.props;
+const show = import.meta.env.SHOW_PLACEHOLDERS === '1' || process.env.SHOW_PLACEHOLDERS === '1';
+---
+<Fragment set:html={`<!--PLACEHOLDER: ${need.replace(/--/g, '-')}-->`} />
+{show && <mark class="ph">Still needed: {need}</mark>}
+<style>
+  .ph { display: inline-block; background: #FFF1EB; color: var(--navy); border: 1px dashed var(--orange); padding: 4px 10px; border-radius: 6px; font-size: .9rem; }
+</style>

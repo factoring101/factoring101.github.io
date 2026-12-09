@@ -10,14 +10,15 @@ simple enough that a one-line request can change it.
 ## Hard rules
 
 1. **Separate brand.** Factoring 101 is independent. Never mention, link to, copy
-   from or borrow branding of any factoring company, including the owner's own
-   business. No company logos, rates or "get a quote" calls to action.
+   from or borrow branding of any factoring company. No company logos, rates or
+   "get a quote" calls to action. Names that must never appear are checked by the
+   build (BANNED_NAMES Actions variable).
 2. **Extract, never invent.** No testimonial, statistic, rate, fee, advance
    percentage, guest name, quote or review appears unless the owner supplied it or
    it comes from a cited public source. Theme demo content (fake authors, fake
    reviews, fake numbers) is deleted, never reworded.
 3. **Mark what is missing.** Content that is still owed is written as
-   `PLACEHOLDER('what we need')` and listed in `docs/STILL-NEEDED.md`. Never guess.
+   `<Placeholder need="what we need" />` and listed in `docs/STILL-NEEDED.md`. Never guess.
 4. **Education, not advice.** Articles explain; they do not recommend a specific
    provider or give legal, tax or financial advice. Pages that discuss costs carry
    the standard "educational only" note.
@@ -42,3 +43,11 @@ simple enough that a one-line request can change it.
   the site.
 - Run `npm run build` before opening a PR; the build must pass.
 - One `<h1>` per page. Every page has a title and a meta description.
+
+## Where things live
+
+Lessons: `src/content/learn/*.md`. Articles: `src/content/articles/`. Podcast: `src/content/podcast/`.
+Glossary: `src/data/glossary.js`. Shared copy: `src/data/site.js`. Styles: `src/styles/global.css`.
+Missing content: `<Placeholder need="..." />` (src/components/Placeholder.astro), never visible text.
+Hosting: GitHub Pages via `.github/workflows/deploy.yml`; `public/CNAME` = factoring101.org.
+`scripts/check-site.mjs` is the build gate; never weaken it to get a build through.

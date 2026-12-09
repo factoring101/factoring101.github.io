@@ -1,0 +1,81 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { minutes, pad } from '../../data/reading.js';
+
+export async function getStaticPaths() {
+  const lessons = (await getCollection('learn')).sort((a, b) => a.data.module - b.data.module);
+  return lessons.map((lesson, i) => ({
+    params: { slug: lesson.id },
+    props: { lesson, prev: lessons[i - 1], next: lessons[i + 1], total: lessons.length },
+  }));
+}
+const { lesson, prev, next, total } = Astro.props;
+const { Content } = await render(lesson);
+const d = lesson.data;
+---
+<Base title={d.title} description={d.summary} type="article">
+  <section class="lesson-hero on-navy grid-bg">
+    <div class="narrow">
+      <a class="back" href="/learn/">← Syllabus</a>
+      <div class="kicker"><span class="code">Lesson {pad(d.module)}</span><span>of {pad(total)} · {minutes(lesson.body)} min read</span></div>
+      <h1>{d.title}</h1>
+      <p class="lede">{d.summary}</p>
+      <div class="progress" aria-hidden="true">
+        {Array.from({ length: total }).map((_, i) => <span class:list={{ done: i < d.module }}></span>)}
+      </div>
+    </div>
+  </section>
+
+  <article class="section">
+    <div class="narrow">
+      {d.takeaways.length > 0 && (
+        <aside class="takeaways">
+          <p class="tk-head">Key takeaways</p>
+          <ul>{d.takeaways.map((t) => <li>{t}</li>)}</ul>
+        </aside>
+      )}
+      <div class="prose"><Content /></div>
+
+      {d.sources.length > 0 && (
+        <section class="sources">
+          <h2>Sources</h2>
+          <ul>{d.sources.map((s) => <li><a href={s.url} rel="noopener">{s.label}</a></li>)}</ul>
+        </section>
+      )}
+
+      <p class="note">General education only, not legal, tax or financial advice. Terms differ between factors and contracts, so always read yours.</p>
+
+      <nav class="pager" aria-label="Lessons">
+        {prev ? <a class="card" href={`/learn/${prev.id}/`}><span>← Lesson {pad(prev.data.module)}</span><strong>{prev.data.title}</strong></a> : <span></span>}
+        {next ? <a class="card next" href={`/learn/${next.id}/`}><span>Lesson {pad(next.data.module)} →</span><strong>{next.data.title}</strong></a>
+              : <a class="card next" href="/tools/true-cost/"><span>Course complete →</span><strong>Try the true cost calculator</strong></a>}
+      </nav>
+    </div>
+  </article>
+</Base>
+<style>
+  .lesson-hero { padding: 40px 0 56px; }
+  .back { font-size: .9rem; font-weight: 600; text-decoration: none; color: #B9C4D3 !important; }
+  .back:hover { color: var(--white) !important; }
+  .kicker { display: flex; gap: 12px; align-items: center; margin: 28px 0 18px; color: #B9C4D3; font-size: .9rem; }
+  .code { background: var(--orange); color: var(--navy); font-weight: 800; padding: 5px 10px; border-radius: 7px; }
+  .lesson-hero h1 { font-size: clamp(2rem, 4.6vw, 3.4rem); }
+  .progress { display: flex; gap: 6px; margin-top: 30px; }
+  .progress span { flex: 1; height: 5px; border-radius: 5px; background: rgba(255,255,255,.16); }
+  .progress span.done { background: var(--orange); }
+  .takeaways { background: var(--gray); border-radius: var(--radius); padding: 22px 26px; margin-bottom: 40px; border-top: 4px solid var(--orange); }
+  .tk-head { font-weight: 800; margin-bottom: 8px; }
+  .takeaways ul { margin: 0; padding-left: 1.2em; }
+  .takeaways li { margin: 6px 0; }
+  .takeaways li::marker { color: var(--orange); }
+  .sources { margin-top: 48px; }
+  .sources h2 { font-size: 1.2rem; }
+  .sources ul { padding-left: 1.2em; }
+  .note { margin-top: 40px; }
+  .pager { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 40px; }
+  .pager .card { display: grid; gap: 6px; }
+  .pager span { font-size: .85rem; color: var(--slate); font-weight: 600; }
+  .pager .next { text-align: right; }
+  @media (max-width: 600px) { .pager { grid-template-columns: 1fr; } .pager .next { text-align: left; } }
+</style>

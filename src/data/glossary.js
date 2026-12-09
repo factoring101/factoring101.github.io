@@ -1,0 +1,23 @@
+// Plain-English definitions. Keep them short, general and free of numbers.
+export const glossary = [
+  { term: 'Account debtor', def: 'The customer who owes money on the invoice. In factoring, they are the one who eventually pays the factor.' },
+  { term: 'Accounts receivable (A/R)', def: 'Money customers owe a business for goods or services already delivered, usually tracked as unpaid invoices.' },
+  { term: 'Advance', def: 'The part of an invoice\'s value the factor pays you up front when it buys the invoice.' },
+  { term: 'Advance rate', def: 'The advance expressed as a percentage of the invoice\'s face value.' },
+  { term: 'Aging', def: 'How long an invoice has gone unpaid since it was issued or came due. Aging reports group invoices by days outstanding.' },
+  { term: 'Chargeback', def: 'When a factor takes back money it advanced, usually under a recourse agreement because the customer did not pay.' },
+  { term: 'Concentration limit', def: 'A cap on how much of your factored invoices can come from a single customer.' },
+  { term: 'Credit check (debtor)', def: 'The factor\'s review of your customer\'s ability to pay. In factoring, your customer\'s credit often matters more than your own.' },
+  { term: 'Discount fee (factoring fee)', def: 'What the factor charges for buying the invoice, usually a percentage of the invoice value that can depend on how long the customer takes to pay.' },
+  { term: 'Factor', def: 'The company that buys invoices from a business.' },
+  { term: 'Fuel advance', def: 'In freight factoring, money paid to a carrier before a load is delivered, to cover fuel and other trip costs.' },
+  { term: 'Non-recourse factoring', def: 'The factor takes on some of the risk that the customer cannot pay. The exact risks covered are defined in the contract and are often limited to a customer\'s insolvency.' },
+  { term: 'Notice of assignment (NOA)', def: 'A notice telling your customer that the invoice has been sold and they must now pay the factor.' },
+  { term: 'Recourse factoring', def: 'If the customer does not pay, you must buy the invoice back or replace it. The factor\'s risk is lower, so terms are often different.' },
+  { term: 'Reserve', def: 'The part of the invoice value the factor holds back until the customer pays. It is released to you, minus fees, after payment.' },
+  { term: 'Reverse factoring', def: 'A program set up by a large buyer so its suppliers can be paid early by a finance provider. Also called supply chain finance.' },
+  { term: 'Spot factoring', def: 'Selling a single invoice, or a few, as needed, instead of committing your sales to a factor.' },
+  { term: 'UCC-1 financing statement', def: 'A public filing that records a lender\'s or factor\'s interest in a business\'s assets, such as its receivables.' },
+  { term: 'Verification', def: 'The factor confirming with your customer that an invoice is real, correct and will be paid.' },
+  { term: 'Whole-ledger factoring', def: 'An agreement where you sell all (or most) of your invoices to one factor, rather than picking invoice by invoice.' },
+];

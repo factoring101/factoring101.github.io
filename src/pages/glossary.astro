@@ -1,0 +1,62 @@
+---
+import Base from '../layouts/Base.astro';
+import { glossary } from '../data/glossary.js';
+const slug = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+const sorted = [...glossary].sort((a, b) => a.term.localeCompare(b.term));
+const letters = [...new Set(sorted.map((g) => g.term[0].toUpperCase()))];
+---
+<Base title="Factoring glossary" description="Plain-English definitions of factoring terms: advance, reserve, recourse, notice of assignment, UCC-1 and more.">
+  <section class="page-hero on-navy grid-bg">
+    <div class="wrap">
+      <span class="eyebrow">Glossary</span>
+      <h1>Speak fluent factor</h1>
+      <p class="lede">{glossary.length} terms you'll see in quotes and contracts, in plain English.</p>
+      <label class="search">
+        <span class="sr-only">Filter terms</span>
+        <input id="q" type="search" placeholder="Filter terms… e.g. reserve" autocomplete="off" />
+      </label>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <nav class="letters" aria-label="Jump to letter">{letters.map((l) => <a href={`#letter-${l}`}>{l}</a>)}</nav>
+      <dl class="terms">
+        {sorted.map((g, i) => (
+          <div class="term" id={slug(g.term)} data-text={(g.term + ' ' + g.def).toLowerCase()}>
+            {(i === 0 || sorted[i - 1].term[0].toUpperCase() !== g.term[0].toUpperCase()) && <span class="anchor" id={`letter-${g.term[0].toUpperCase()}`}></span>}
+            <dt>{g.term}</dt>
+            <dd>{g.def}</dd>
+          </div>
+        ))}
+      </dl>
+      <p id="none" class="note" hidden>No terms match. Try a shorter word.</p>
+    </div>
+  </section>
+</Base>
+<script>
+  const q = document.getElementById('q') as HTMLInputElement;
+  const items = [...document.querySelectorAll<HTMLElement>('.term')];
+  const none = document.getElementById('none')!;
+  q.addEventListener('input', () => {
+    const v = q.value.trim().toLowerCase();
+    let shown = 0;
+    for (const el of items) { const hit = !v || el.dataset.text!.includes(v); el.hidden = !hit; if (hit) shown++; }
+    none.hidden = shown > 0;
+  });
+</script>
+<style>
+  .page-hero { padding: clamp(48px, 7vw, 88px) 0; }
+  .page-hero h1 { margin: 16px 0 14px; }
+  .search input { margin-top: 18px; width: min(460px, 100%); padding: 14px 18px; border-radius: 12px; border: 2px solid transparent; font: inherit; font-size: 1rem; color: var(--navy); }
+  .search input:focus { outline: none; border-color: var(--orange); }
+  .letters { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 28px; }
+  .letters a { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 9px; background: var(--gray); text-decoration: none; font-weight: 700; }
+  .letters a:hover { background: var(--orange); color: var(--navy); }
+  .terms { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin: 0; }
+  .term { border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; scroll-margin-top: 90px; }
+  .term:target { border-color: var(--orange); box-shadow: 0 0 0 3px rgba(255,107,53,.2); }
+  .anchor { display: block; position: relative; top: -100px; visibility: hidden; }
+  dt { font-weight: 800; font-size: 1.1rem; letter-spacing: -0.01em; margin-bottom: 6px; }
+  dd { margin: 0; color: var(--slate); }
+  @media (max-width: 760px) { .terms { grid-template-columns: 1fr; } }
+</style>

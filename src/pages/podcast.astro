@@ -1,0 +1,65 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { pad } from '../data/reading.js';
+const episodes = (await getCollection('podcast')).sort((a, b) => b.data.episode - a.data.episode);
+---
+<Base title="Podcast" description="The Factoring 101 podcast: short conversations that make factoring make sense.">
+  <section class="page-hero on-navy grid-bg">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Podcast</span>
+        <h1>The Factoring 101 podcast</h1>
+        <p class="lede">Short conversations that make factoring make sense.</p>
+      </div>
+      <div class="cover" aria-hidden="true">
+        <span class="c-word">Factoring</span><span class="c-badge">101</span>
+        <span class="c-sub">THE PODCAST</span>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="narrow">
+      {episodes.length ? (
+        <ol class="eps">
+          {episodes.map((e) => (
+            <li class="ep">
+              <span class="num">EP {pad(e.data.episode)}</span>
+              <div>
+                <h2>{e.data.title}</h2>
+                <p>{e.data.summary}</p>
+                {e.data.audioUrl && <audio controls preload="none" src={e.data.audioUrl}></audio>}
+                {e.data.youtubeUrl && <a href={e.data.youtubeUrl} rel="noopener">Watch on YouTube →</a>}
+              </div>
+            </li>
+          ))}
+        </ol>
+      ) : (
+        <div class="empty">
+          <p class="big">Episode 001 is in the works.</p>
+          <p>When it's out, you'll be able to listen right here.</p>
+          <a class="btn btn-ghost" href="/learn/">Read the course while you wait</a>
+        </div>
+      )}
+    </div>
+  </section>
+</Base>
+<style>
+  .page-hero { padding: clamp(48px, 7vw, 88px) 0; }
+  .page-hero h1 { margin: 16px 0 14px; }
+  .hero-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; align-items: center; }
+  .cover { aspect-ratio: 1; max-width: 300px; justify-self: end; width: 100%; background: var(--white); border-radius: 20px; display: grid; place-content: center; justify-items: center; gap: 10px; color: var(--navy); box-shadow: 0 30px 60px rgba(0,0,0,.35); transform: rotate(-2deg); }
+  .c-word { font-weight: 800; font-size: 2.3rem; letter-spacing: -0.04em; line-height: 1; }
+  .c-badge { background: var(--orange); color: var(--white); font-weight: 800; font-size: 3.4rem; letter-spacing: -0.03em; padding: 4px 18px; border-radius: 14px; line-height: 1.1; }
+  .c-sub { font-size: .8rem; letter-spacing: .3em; font-weight: 700; color: var(--slate); }
+  .eps { list-style: none; padding: 0; margin: 0; }
+  .ep { display: grid; grid-template-columns: 80px 1fr; gap: 18px; padding: 28px 0; border-bottom: 1px solid var(--line); }
+  .num { font-weight: 800; color: var(--orange); }
+  .ep h2 { font-size: 1.35rem; }
+  .ep p { color: var(--slate); }
+  audio { width: 100%; margin: 6px 0 10px; }
+  .empty { text-align: center; border: 2px dashed var(--line); border-radius: var(--radius); padding: 64px 24px; }
+  .empty .big { font-size: 1.4rem; font-weight: 800; }
+  .empty p { color: var(--slate); }
+  @media (max-width: 760px) { .hero-grid { grid-template-columns: 1fr; } .cover { justify-self: start; max-width: 220px; } }
+</style>
