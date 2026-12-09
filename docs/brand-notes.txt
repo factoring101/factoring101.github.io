@@ -1,0 +1,33 @@
+FACTORING 101 - BRAND NOTES
+Website: factoring101.org
+Tagline: Invoice factoring, explained
+
+COLORS
+  Navy (primary)     #13233A   RGB 19, 35, 58     Logo text, headings, dark backgrounds
+  Orange (accent)    #FF6B35   RGB 255, 107, 53   "101" badge, buttons, links, highlights
+  White              #FFFFFF   RGB 255, 255, 255  Backgrounds, text on navy/orange
+  Slate (body text)  #5B6B80   RGB 91, 107, 128   Secondary text, captions
+  Light gray (bg)    #F4F6F9   RGB 244, 246, 249  Section backgrounds, cards
+
+FONTS (free on Google Fonts)
+  Logo:     Inter Display, ExtraBold (800), tight letter spacing
+  Headings: Inter, Bold (700)
+  Body:     Inter, Regular (400) and Medium (500)
+
+LOGO FILES
+  logos/factoring101-logo.png         Main logo, use on white or light backgrounds
+  logos/factoring101-logo-white.png   Use on navy or dark backgrounds
+  logos/factoring101-icon.png         Orange "101" tile on its own
+  profile-pictures/                   1024x1024 for LinkedIn, YouTube, Instagram, X, Facebook
+  favicons/                           32, 180 and 512 px website tab / app icons
+  svg/                                Vector versions (text needs Inter font installed; use PNGs if text looks wrong)
+
+LOGO RULES
+  - Keep clear space around the logo at least the height of the "101" badge.
+  - Minimum width: 120 px on screen.
+  - The badge is always orange with white "101".
+  - Don't stretch, rotate, recolor, add shadows or put it on busy photos.
+  - On orange backgrounds, use the white version of the logo.
+
+CANVA BRAND KIT
+  Add the colors above, upload factoring101-logo.png and factoring101-logo-white.png, and set Inter as the heading and body font.
