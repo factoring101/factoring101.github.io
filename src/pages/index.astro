@@ -29,14 +29,19 @@ const lessons = (await getCollection('learn')).sort((a, b) => a.data.module - b.
           <a class="btn btn-ghost" href="/community/#write">Write for Factoring 101</a>
         </div>
       </div>
-      <nav class="type-board" aria-label="Kinds of factoring">
-        <p class="tb-head"><span>Explore by type</span><a href="/factoring/">All {types.length} →</a></p>
-        <ul>
-          {types.map((t) => (
-            <li><a href={`/factoring/${t.id}/`}><TypeIcon id={t.id} size={24} /><span>{t.data.short}</span></a></li>
+      <a class="syllabus" href="/learn/" aria-label="See the factoring basics">
+        <div class="syl-top">
+          <span class="code">FCT&nbsp;101</span>
+          <span class="term">Syllabus</span>
+        </div>
+        <p class="syl-title">Introduction to Factoring</p>
+        <ol>
+          {lessons.map((l) => (
+            <li><span class="n">{pad(l.data.module)}</span><span class="t">{l.data.title}</span></li>
           ))}
-        </ul>
-      </nav>
+        </ol>
+        <div class="syl-foot"><span>Self-paced · Free</span><span class="go">View syllabus →</span></div>
+      </a>
     </div>
   </section>
 
@@ -184,13 +189,17 @@ const lessons = (await getCollection('learn')).sort((a, b) => a.data.module - b.
   .accent { color: var(--orange); }
   .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 30px; }
 
-  .type-board { background: var(--navy-2); border: 1px solid rgba(255,255,255,.1); border-radius: 18px; padding: 20px; }
-  .tb-head { display: flex; justify-content: space-between; font-size: .8rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #B9C4D3; margin-bottom: 14px; }
-  .tb-head a { text-decoration: none; color: var(--orange); letter-spacing: .04em; }
-  .type-board ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-  .type-board li a { display: grid; justify-items: center; gap: 8px; padding: 16px 6px; border-radius: 12px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08); text-decoration: none; font-weight: 600; font-size: .88rem; transition: background-color .15s ease, border-color .15s ease, transform .15s ease; }
-  .type-board li a :global(svg) { color: var(--orange); }
-  .type-board li a:hover { background: var(--white); color: var(--navy); border-color: var(--white); transform: translateY(-2px); }
+  .syllabus { display: block; text-decoration: none; background: var(--white); color: var(--navy) !important; border-radius: 18px; padding: 26px 26px 20px; box-shadow: 0 30px 60px rgba(0,0,0,.35); transform: rotate(1.6deg); transition: transform .25s ease; }
+  .syllabus:hover { transform: rotate(0deg) translateY(-4px); }
+  .syl-top { display: flex; justify-content: space-between; align-items: center; }
+  .code { background: var(--orange); color: var(--navy); font-weight: 800; padding: 6px 10px; border-radius: 8px; font-size: .9rem; letter-spacing: .02em; }
+  .term { font-size: .78rem; text-transform: uppercase; letter-spacing: .14em; color: var(--slate); font-weight: 700; }
+  .syl-title { font-size: 1.45rem; font-weight: 800; letter-spacing: -0.025em; margin: 16px 0 12px; }
+  .syllabus ol { list-style: none; margin: 0; padding: 0; }
+  .syllabus li { display: flex; gap: 14px; padding: 10px 0; border-top: 1px solid var(--line); font-size: .96rem; font-weight: 500; }
+  .syllabus .n { color: #C2410C; font-weight: 800; font-variant-numeric: tabular-nums; min-width: 22px; }
+  .syl-foot { display: flex; justify-content: space-between; border-top: 2px solid var(--navy); margin-top: 6px; padding-top: 14px; font-size: .88rem; color: var(--slate); }
+  .go { color: var(--navy); font-weight: 700; }
 
   .posts-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; }
   .side { display: grid; gap: 0; }
@@ -239,10 +248,10 @@ const lessons = (await getCollection('learn')).sort((a, b) => a.data.module - b.
 
   @media (max-width: 1000px) {
     .hero-grid, .duo, .join-grid, .posts-grid, .founding { grid-template-columns: 1fr; }
+    .syllabus { transform: none; max-width: 520px; }
     .types { grid-template-columns: 1fr 1fr; }
   }
   @media (max-width: 640px) {
     .types, .f-slots { grid-template-columns: 1fr; }
-    .type-board ul { grid-template-columns: repeat(3, 1fr); }
   }
 </style>
