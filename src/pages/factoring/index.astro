@@ -1,37 +1,18 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import TypeIcon from '../../components/TypeIcon.astro';
+import TypeGrid from '../../components/TypeGrid.astro';
 const types = (await getCollection('types')).sort((a, b) => a.data.order - b.data.order);
 ---
-<Base title="Kinds of factoring" description="Invoice, freight, staffing, construction, healthcare, government, export, reverse and spot factoring, each explained in plain English.">
+<Base title="Kinds of factoring" description="Freight factoring explained in plain English, with invoice, staffing, construction, healthcare, government, export, reverse and spot factoring coming soon.">
   <section class="page-hero on-navy grid-bg">
     <div class="wrap">
       <span class="eyebrow">Factoring types</span>
       <h1>Every kind of factoring</h1>
-      <p class="lede">Most kinds of factoring are one idea set up for a particular industry or situation. Each page explains what's different, who uses it and what to ask, and collects related posts, news and episodes.</p>
+      <p class="lede">We're starting with freight factoring and adding the others one by one. Each page explains what's different, who uses it and what to ask.</p>
     </div>
   </section>
-  <section class="section">
-    <div class="wrap list">
-      {types.map((t, i) => (
-        <a class="row" href={`/factoring/${t.id}/`}>
-          <span class="ticon"><TypeIcon id={t.id} size={30} /></span>
-          <span class="body"><h2>{t.data.title}</h2><p>{t.data.summary}</p></span>
-          <span class="go" aria-hidden="true">→</span>
-        </a>
-      ))}
-    </div>
+  <section class="section section-gray">
+    <div class="wrap"><TypeGrid types={types} /></div>
   </section>
 </Base>
-<style>
-  .list { border-top: 3px solid var(--navy); }
-  .row { display: grid; grid-template-columns: 64px 1fr 40px; gap: 22px; align-items: center; padding: 26px 8px; border-bottom: 1px solid var(--line); text-decoration: none; color: inherit; transition: background-color .15s ease; }
-  .row:hover { background: var(--gray); }
-  .ticon { width: 60px; height: 60px; border-radius: 14px; background: var(--navy); color: var(--orange); display: grid; place-items: center; }
-  .row h2 { font-size: 1.35rem; margin: 0 0 4px; }
-  .row p { color: var(--slate); margin: 0; max-width: 70ch; }
-  .go { font-size: 1.4rem; color: var(--slate); transition: transform .15s ease; }
-  .row:hover .go { transform: translateX(4px); color: var(--navy); }
-  @media (max-width: 600px) { .row { grid-template-columns: 48px 1fr; } .ticon { width: 48px; height: 48px; } .go { display: none; } }
-</style>

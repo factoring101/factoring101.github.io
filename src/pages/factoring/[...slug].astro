@@ -6,7 +6,9 @@ import TypeIcon from '../../components/TypeIcon.astro';
 import { fmtDate } from '../../data/site.js';
 export async function getStaticPaths() {
   const types = (await getCollection('types')).sort((a, b) => a.data.order - b.data.order);
-  return types.map((type) => ({ params: { slug: type.id }, props: { type, others: types.filter((t) => t.id !== type.id) } }));
+  // Only open types get a page; the rest are listed as Coming soon.
+  return types.filter((t) => t.data.status === 'open')
+    .map((type) => ({ params: { slug: type.id }, props: { type, others: types.filter((t) => t.id !== type.id) } }));
 }
 const { type, others } = Astro.props;
 const { Content } = await render(type);
@@ -38,13 +40,8 @@ const episodes = (await getCollection('podcast', tagged)).sort((a, b) => b.data.
           </div>
         )}
         <div class="box">
-          <p class="kicker">Know this space?</p>
-          <p>We're looking for contributors with real experience of {d.title.toLowerCase()}.</p>
-          <a href="/community/#write">Write about it →</a>
-        </div>
-        <div class="box">
-          <p class="kicker">Other types</p>
-          <ul class="others">{others.map((o) => <li><a href={`/factoring/${o.id}/`}>{o.data.title}</a></li>)}</ul>
+          <p class="kicker">More kinds of factoring</p>
+          <ul class="others">{others.map((o) => <li>{o.data.status === 'open' ? <a href={`/factoring/${o.id}/`}>{o.data.title}</a> : <span class="muted">{o.data.title} <em>Coming soon</em></span>}</li>)}</ul>
         </div>
       </aside>
     </div>
@@ -72,6 +69,8 @@ const episodes = (await getCollection('podcast', tagged)).sort((a, b) => b.data.
   .box li { margin: 4px 0; }
   .box li::marker { color: var(--orange); }
   .others { list-style: none; padding: 0 !important; }
+  .muted { color: var(--slate); }
+  .muted em { font-style: normal; font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; background: var(--gray); padding: 2px 8px; border-radius: 999px; margin-left: 4px; }
   .posts { display: grid; grid-template-columns: 1fr 1fr; column-gap: 40px; margin-bottom: 40px; }
   .news { padding-left: 1.1em; margin-bottom: 40px; }
   .news li { margin: 8px 0; }

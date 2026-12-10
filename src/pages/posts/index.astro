@@ -10,7 +10,7 @@ const types = (await getCollection('types')).sort((a, b) => a.data.order - b.dat
     <div class="wrap">
       <span class="eyebrow">Posts</span>
       <h1>From the community</h1>
-      <p class="lede">Written by people who work with factoring: practitioners, business owners and advisors. Every author's affiliation is disclosed.</p>
+      <p class="lede">Written by invited contributors who work with factoring: practitioners, business owners and advisors. Every author's affiliation is disclosed.</p>
     </div>
   </section>
   <section class="section">
@@ -28,9 +28,8 @@ const types = (await getCollection('types')).sort((a, b) => a.data.order - b.dat
       ) : (
         <div class="slot big">
           <span class="kicker">Coming soon</span>
-          <p class="big-t">The first posts are being written by our founding contributors.</p>
-          <p>Work in or around factoring? We'd like to hear from you.</p>
-          <a class="btn btn-primary" href="/community/#write">Write for Factoring 101 <span class="arrow">→</span></a>
+          <p class="big-t">The first posts are being written by our invited contributors.</p>
+          <p>Until then, start with <a href="/factoring/freight/">freight factoring</a> or <a href="/learn/">the basics</a>.</p>
         </div>
       )}
     </div>

@@ -135,7 +135,7 @@ a.card:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-co
 .on-navy .kicker { color: var(--orange); }
 
 /* Empty states that invite people in, instead of looking broken */
-.slot { border: 2px dashed var(--line); border-radius: var(--radius); padding: 26px; display: flex; flex-direction: column; gap: 10px; }
+.slot { background: var(--gray); border-radius: var(--radius); padding: 26px; display: flex; flex-direction: column; gap: 10px; }
 .slot .kicker { color: var(--slate); }
 .slot p { color: var(--slate); margin: 0; }
 

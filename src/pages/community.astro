@@ -1,49 +1,27 @@
 ---
 import Base from '../layouts/Base.astro';
-import Placeholder from '../components/Placeholder.astro';
 import { site, contributorKinds } from '../data/site.js';
-const ways = [
-  { id: 'write', n: '01', title: 'Write a post', body: 'Explain something you know well: a contract term, a mistake you see often, how your industry uses factoring. We help with editing.' },
-  { id: 'speak', n: '02', title: 'Come on the podcast', body: 'Have a story or a point of view worth hearing? Suggest yourself, or someone else, as a guest.' },
-  { id: 'events', n: '03', title: 'Share an event', body: 'Running or attending a conference, webinar or meetup? Send it in for the calendar.' },
-  { id: 'news', n: '04', title: 'Send a story', body: 'Spotted news the factoring world should know about? Send the link and we\'ll credit you.' },
-];
-const contact = site.applyUrl ?? (site.email ? `mailto:${site.email}` : null);
 ---
-<Base title="Join the community" description="Write for Factoring 101, come on the podcast, share events and news. How to join, and the guidelines every contributor follows.">
+<Base title="The community" description="Factoring 101 is invite-only: contributors and podcast guests take part by invitation. Who we invite, and the guidelines every contributor follows.">
   <section class="page-hero on-navy grid-bg">
     <div class="wrap">
-      <span class="eyebrow">Community</span>
-      <h1>Join Factoring 101</h1>
-      <p class="lede">Factoring 101 is built by people who work with factoring and want it explained honestly. Here's how to take part.</p>
-      {contact && <a class="btn btn-primary" href={contact}>Get involved <span class="arrow">→</span></a>}
-      <Placeholder need="Contributor application link (site.applyUrl) or contact email (site.email); the Join buttons appear once one is set" />
+      <span class="eyebrow">The community</span>
+      <h1>An invite-only community</h1>
+      <p class="lede">Contributors and podcast guests take part by invitation. That keeps every voice on Factoring 101 grounded in real experience, and keeps sales pitches out.</p>
     </div>
   </section>
 
   <section class="section">
-    <div class="wrap">
-      <div class="ways">
-        {ways.map((w) => (
-          <div class="card way" id={w.id}>
-            <span class="n">{w.n}</span>
-            <h2>{w.title}</h2>
-            <p>{w.body}</p>
-            {contact && <a href={contact}>{w.id === 'write' ? 'Apply to write' : 'Get in touch'} →</a>}
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="section section-gray">
     <div class="wrap two">
       <div>
-        <div class="rule-head"><h2>Who we're looking for</h2></div>
-        <ul class="kinds">
-          {contributorKinds.map((k) => <li><strong>{k.title}.</strong> {k.body}</li>)}
-        </ul>
-        <p class="muted">You don't need to be a professional writer. You do need real experience, and to be clear about who you work for.</p>
+        <div class="rule-head"><h2>Who we invite</h2></div>
+        <ol class="kinds">
+          {contributorKinds.map((k, i) => (
+            <li><span class="vn">0{i + 1}</span><span><strong>{k.title}</strong>{k.body}</span></li>
+          ))}
+        </ol>
+        <p class="muted">Invited contributors write posts and appear on the podcast. Their role and affiliation are shown with everything they publish.</p>
+        {site.email && <p class="muted">Want to recommend someone? Write to <a href={`mailto:${site.email}`}>{site.email}</a>.</p>}
       </div>
       <div id="guidelines">
         <div class="rule-head"><h2>Contributor guidelines</h2></div>
@@ -60,22 +38,17 @@ const contact = site.applyUrl ?? (site.email ? `mailto:${site.email}` : null);
   </section>
 </Base>
 <style>
-  .page-hero .btn { margin-top: 18px; }
-  .ways { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
-  .way { display: flex; flex-direction: column; gap: 6px; scroll-margin-top: 110px; }
-  .way:target { border-color: var(--orange); box-shadow: 0 0 0 3px rgba(255,107,53,.2); }
-  .n { font-size: 2.4rem; font-weight: 800; letter-spacing: -0.05em; color: var(--orange); line-height: 1; margin-bottom: 12px; }
-  .way h2 { font-size: 1.25rem; margin: 0; }
-  .way p { color: var(--slate); font-size: .96rem; }
-  .way a { margin-top: auto; font-weight: 700; }
   .two { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
   #guidelines { scroll-margin-top: 110px; }
-  .kinds { padding-left: 1.1em; }
-  .kinds li { margin: 10px 0; }
-  .kinds li::marker, .rules li::marker { color: #C2410C; font-weight: 800; }
+  .kinds { list-style: none; margin: 0 0 20px; padding: 0; }
+  .kinds li { display: flex; gap: 18px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .vn { font-weight: 800; color: #C2410C; font-variant-numeric: tabular-nums; }
+  .kinds strong { display: block; margin-bottom: 2px; }
+  .kinds li > span:last-child { color: var(--slate); }
+  .kinds strong { color: var(--navy); }
   .rules { padding-left: 1.3em; }
   .rules li { margin: 12px 0; }
+  .rules li::marker { color: #C2410C; font-weight: 800; }
   .muted { color: var(--slate); }
-  @media (max-width: 960px) { .ways { grid-template-columns: 1fr 1fr; } .two { grid-template-columns: 1fr; } }
-  @media (max-width: 560px) { .ways { grid-template-columns: 1fr; } }
+  @media (max-width: 960px) { .two { grid-template-columns: 1fr; } }
 </style>

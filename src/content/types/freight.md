@@ -1,7 +1,8 @@
 ---
 title: Freight factoring
 short: Freight
-order: 2
+order: 0
+status: open
 summary: Factoring built for trucking. Carriers and owner-operators sell their load invoices to get paid in days instead of waiting on brokers and shippers.
 whoUses: [Owner-operators, Small and mid-size fleets, New authorities, Carriers hauling for brokers]
 ---
