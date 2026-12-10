@@ -13,6 +13,8 @@ const types = defineCollection({
     order: z.number(),
     summary: z.string(),
     whoUses: z.array(z.string()).default([]),
+    // 'open' = has its own page now. 'soon' = listed as Coming soon, no page yet.
+    status: z.enum(['open', 'soon']).default('soon'),
   }),
 });
 

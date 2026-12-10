@@ -18,7 +18,7 @@ const mon = (d) => d.toLocaleDateString('en-US', { month: 'short', year: 'numeri
   </section>
   <section class="section">
     <div class="narrow">
-      <div class="rule-head"><h2>Upcoming</h2><a href="/community/#events">Add an event →</a></div>
+      <div class="rule-head"><h2>Upcoming</h2></div>
       {upcoming.length ? (
         <ul class="ev">
           {upcoming.map((e) => (
@@ -36,8 +36,7 @@ const mon = (d) => d.toLocaleDateString('en-US', { month: 'short', year: 'numeri
       ) : (
         <div class="slot">
           <span class="kicker">Nothing listed yet</span>
-          <p>Running or going to a factoring event? Tell us and we'll add it to the calendar.</p>
-          <a href="/community/#events">Submit an event →</a>
+          <p>Conferences, webinars and meetups for the factoring industry will be listed here, along with our own community events.</p>
         </div>
       )}
       {past.length > 0 && (

@@ -1,7 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import { contributorKinds } from '../../data/site.js';
 const people = (await getCollection('contributors')).sort((a, b) => Number(b.data.founding) - Number(a.data.founding) || a.data.name.localeCompare(b.data.name));
 ---
 <Base title="Contributors" description="The practitioners, business owners and advisors who write and speak on Factoring 101.">
@@ -9,11 +8,17 @@ const people = (await getCollection('contributors')).sort((a, b) => Number(b.dat
     <div class="wrap">
       <span class="eyebrow">Contributors</span>
       <h1>The people behind the posts</h1>
-      <p class="lede">Factoring 101 is written by people with real experience of factoring. Each one's role and affiliation is listed, so you always know where a view comes from.</p>
+      <p class="lede">Factoring 101 is written by invited contributors with real experience of factoring. Each one's role and affiliation is listed, so you always know where a view comes from.</p>
     </div>
   </section>
   <section class="section">
     <div class="wrap">
+      {people.length === 0 && (
+        <div class="slot">
+          <span class="kicker">By invitation</span>
+          <p>Our first contributors are being invited now. Their profiles will appear here.</p>
+        </div>
+      )}
       <div class="grid">
         {people.map((p) => (
           <a class="card person" href={`/contributors/${p.id}/`}>
@@ -21,14 +26,6 @@ const people = (await getCollection('contributors')).sort((a, b) => Number(b.dat
             {p.data.founding && <span class="kicker">Founding contributor</span>}
             <h2>{p.data.name}</h2>
             <p>{p.data.role}{p.data.affiliation && <><br />{p.data.affiliation}</>}</p>
-          </a>
-        ))}
-        {contributorKinds.map((k) => (
-          <a class="slot person" href="/community/#write">
-            <span class="avatar empty" aria-hidden="true">+</span>
-            <span class="kicker">Open seat · {k.title}</span>
-            <p>{k.body}</p>
-            <span class="go">Apply to write →</span>
           </a>
         ))}
       </div>

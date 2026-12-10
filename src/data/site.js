@@ -10,7 +10,6 @@ export const site = {
     'Factoring 101 is an independent community for the factoring industry: posts from credible practitioners, plain-English guides to every kind of factoring, a podcast, news and events.',
   // Still owed by the owner. Leave null until supplied; the site hides what depends on them.
   email: null,        // public contact email
-  applyUrl: null,     // link to the contributor application form (Tally, Google Form...)
   newsletterUrl: null,// link to the newsletter sign-up
   about: null,        // a few sentences on who runs Factoring 101 and why
 };
@@ -25,9 +24,9 @@ export const nav = [
 ];
 
 export const independence =
-  'Factoring 101 is independent and non-commercial. It does not sell factoring, broker deals or recommend providers. Contributors share their own views and disclose who they work for. Nothing here is legal, tax or financial advice.';
+  'Factoring 101 is independent and non-commercial. It does not sell factoring, broker deals or recommend providers. Contributors and podcast guests take part by invitation, share their own views and disclose who they work for. Nothing here is legal, tax or financial advice.';
 
-// Who we invite to write and speak. Shown on the homepage and the community page.
+// Who we invite to write and speak. Shown on the community page.
 export const contributorKinds = [
   { title: 'Practitioners', body: 'Underwriters, account managers, collections and operations people who work inside factoring every day.' },
   { title: 'Business owners', body: 'Owners and finance leads who have used factoring and can say what it was really like.' },
