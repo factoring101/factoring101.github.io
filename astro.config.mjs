@@ -2,11 +2,10 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
-// SITE_URL is set by the deploy workflow (an Actions variable). While the site is
-// being tested it is https://factoring101.github.io; at launch it becomes
-// https://factoring101.org.
+// The site lives at https://factoring101.org. The Actions variable SITE_URL can
+// override this (any other address also hides the build from search engines).
 export default defineConfig({
-  site: process.env.SITE_URL || 'https://factoring101.github.io',
+  site: process.env.SITE_URL || 'https://factoring101.org',
   trailingSlash: 'ignore',
   integrations: [sitemap()],
 });
