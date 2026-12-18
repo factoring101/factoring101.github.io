@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import { minutes, pad } from '../../data/reading.js';
 import HowItWorks from '../../components/HowItWorks.astro';
+import MoneyFlow from '../../components/MoneyFlow.astro';
 const lessons = (await getCollection('learn')).sort((a, b) => a.data.module - b.data.module);
 ---
 <Base title="Factoring basics" description="New to factoring? Seven short, plain-English explainers: what it is, how deals work, recourse, the kinds of factoring, the law and the real cost.">
@@ -16,6 +17,7 @@ const lessons = (await getCollection('learn')).sort((a, b) => a.data.module - b.
   <section class="section section-gray">
     <div class="wrap">
       <div class="rule-head"><h2>How invoice factoring works, in 60 seconds</h2></div>
+      <div class="mf-wrap"><MoneyFlow /></div>
       <HowItWorks />
     </div>
   </section>
@@ -40,6 +42,7 @@ const lessons = (await getCollection('learn')).sort((a, b) => a.data.module - b.
   </section>
 </Base>
 <style>
+  .mf-wrap { margin-bottom: 40px; }
   .syllabus { list-style: none; margin: 0; padding: 0; }
   .syllabus a { display: grid; grid-template-columns: 64px 1fr auto; gap: 18px; align-items: start; padding: 26px 8px; border-bottom: 1px solid var(--line); text-decoration: none; color: inherit; transition: background-color .15s ease, padding .15s ease; }
   .syllabus a:hover { background: var(--gray); padding-left: 16px; }
