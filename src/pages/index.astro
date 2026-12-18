@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import PostCard from '../components/PostCard.astro';
 import TypeGrid from '../components/TypeGrid.astro';
+import MoneyFlow from '../components/MoneyFlow.astro';
 import { independence, contributorKinds, fmtDate } from '../data/site.js';
 import { pad } from '../data/reading.js';
 
@@ -19,6 +20,15 @@ const lessons = (await getCollection('learn')).sort((a, b) => a.data.module - b.
 <Base>
   <!-- MASTHEAD -->
   <section class="hero on-navy grid-bg">
+    <div class="floaters" aria-hidden="true">
+      {[
+        ['usd', 6, 0, 17, -12], ['inv', 16, -6, 21, 10], ['usd', 29, -11, 15, 8], ['coin', 41, -3, 19, 0],
+        ['usd', 53, -14, 18, -6], ['inv', 64, -9, 23, -10], ['coin', 74, -1, 16, 0], ['usd', 85, -7, 20, 12],
+        ['inv', 93, -13, 19, 6], ['usd', 47, -18, 22, 4],
+      ].map(([k, x, d, s, r]) => (
+        <span class={`fl fl-${k}`} style={`--x:${x}%;--d:${d}s;--s:${s}s;--r:${r}deg`}>{k === 'inv' ? '' : '$'}</span>
+      ))}
+    </div>
     <div class="wrap hero-grid">
       <div>
         <span class="eyebrow">Factoring 101 · An independent community</span>
@@ -42,6 +52,14 @@ const lessons = (await getCollection('learn')).sort((a, b) => a.data.module - b.
         </ol>
         <div class="syl-foot"><span>{lessons.length} short reads</span><span class="go">Start reading →</span></div>
       </a>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS, ANIMATED -->
+  <section class="section section-gray">
+    <div class="wrap">
+      <div class="rule-head"><h2>Factoring in fifteen seconds</h2><a href="/learn/how-a-deal-works/">How a deal works →</a></div>
+      <MoneyFlow />
     </div>
   </section>
 
@@ -169,7 +187,24 @@ const lessons = (await getCollection('learn')).sort((a, b) => a.data.module - b.
 </Base>
 
 <style>
-  .hero { padding: clamp(56px, 7vw, 96px) 0; }
+  .hero { padding: clamp(56px, 7vw, 96px) 0; position: relative; overflow: hidden; }
+  .hero-grid { position: relative; z-index: 1; }
+
+  /* Money and invoices drifting up behind the masthead */
+  .floaters { position: absolute; inset: 0; pointer-events: none; }
+  .fl { position: absolute; left: var(--x); bottom: -80px; opacity: 0; animation: drift var(--s) linear var(--d) infinite; }
+  .fl-usd { font-weight: 800; font-size: 2.4rem; color: var(--white); line-height: 1; }
+  .fl-coin { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; border: 2px solid var(--orange); color: var(--orange); font-weight: 800; font-size: 1.1rem; }
+  .fl-inv { width: 30px; height: 40px; border: 2px solid var(--white); border-radius: 4px; }
+  .fl-inv::before, .fl-inv::after { content: ''; position: absolute; left: 6px; right: 6px; height: 2px; background: var(--white); top: 12px; }
+  .fl-inv::after { top: 20px; right: 12px; }
+  @keyframes drift {
+    0% { opacity: 0; transform: translateY(0) rotate(0); }
+    10% { opacity: .22; }
+    85% { opacity: .22; }
+    100% { opacity: 0; transform: translateY(-760px) rotate(var(--r)); }
+  }
+  @media (prefers-reduced-motion: reduce) { .floaters { display: none; } }
   .hero-grid { display: grid; grid-template-columns: 1.25fr .75fr; gap: clamp(32px, 6vw, 72px); align-items: center; }
   .hero h1 { margin: 18px 0 22px; font-size: clamp(2.4rem, 5.2vw, 4.4rem); }
   .accent { color: var(--orange); }

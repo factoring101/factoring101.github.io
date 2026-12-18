@@ -1,0 +1,236 @@
+---
+// An animated loop that shows one invoice being factored: the invoice goes to the
+// factor, cash comes back, the customer pays later, the rest settles minus a fee.
+// No numbers on purpose: shapes only (see CLAUDE.md, "Extract, never invent").
+interface Props { title?: string }
+const { title = 'One invoice, start to finish' } = Astro.props;
+const steps = [
+  'You sell an unpaid invoice to a factor.',
+  'The factor pays you most of it up front.',
+  'Later, your customer pays the factor.',
+  'You get the rest, minus the factor’s fee.',
+];
+---
+<figure class="mf" data-moneyflow>
+  <div class="mf-head">
+    <figcaption>{title}</figcaption>
+    <button type="button" class="mf-toggle" aria-pressed="false">Pause</button>
+  </div>
+
+  <svg class="mf-svg" viewBox="0 20 900 330" role="img" aria-label="Animation: an invoice moves from your business to the factor, cash moves back to your business, your customer later pays the factor, and the rest comes back to you minus a fee.">
+    <defs>
+      <marker id="mf-arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0 0L10 5L0 10z" fill="#5B6B80" />
+      </marker>
+    </defs>
+
+    <!-- routes -->
+    <path class="route r-inv" d="M186 150 Q290 50 394 150" marker-end="url(#mf-arrow)" />
+    <path class="route r-cash" d="M394 236 Q290 330 186 236" marker-end="url(#mf-arrow)" />
+    <path class="route r-pay" d="M714 150 Q610 50 506 150" marker-end="url(#mf-arrow)" />
+    <text class="arc-label" x="290" y="56" text-anchor="middle">Invoice</text>
+    <text class="arc-label" x="290" y="336" text-anchor="middle">Cash</text>
+    <text class="arc-label" x="610" y="56" text-anchor="middle">Payment</text>
+
+    <!-- nodes -->
+    <g class="node n-biz" transform="translate(130 193)">
+      <g class="pulse-ring"><circle r="56" /></g>
+      <circle class="disc" r="56" />
+      <!-- storefront -->
+      <path class="ico" d="M-24 -6V22H24V-6M-28 -20H28L24 -6H-24Z M-8 22V6H8V22" />
+      <text class="node-label" y="92" text-anchor="middle">Your business</text>
+    </g>
+    <g class="node n-factor" transform="translate(450 193)">
+      <circle class="disc navy" r="56" />
+      <!-- safe -->
+      <rect class="ico light" x="-26" y="-24" width="52" height="46" rx="6" />
+      <circle class="ico light" cx="0" cy="-1" r="11" />
+      <g class="dial"><path class="ico light" d="M0 -1V-9" /></g>
+      <text class="node-label" y="92" text-anchor="middle">The factor</text>
+    </g>
+    <g class="node n-cust" transform="translate(770 193)">
+      <circle class="disc" r="56" />
+      <!-- office building -->
+      <path class="ico" d="M-20 24V-24H20V24M-28 24H28 M-10 -14H-4M4 -14H10M-10 -2H-4M4 -2H10M-10 10H-4M4 10H10" />
+      <text class="node-label" y="92" text-anchor="middle">Your customer</text>
+    </g>
+
+    <!-- the clock that shows the customer's payment terms running -->
+    <g class="clock" transform="translate(770 112)">
+      <g class="clock-in">
+        <circle r="17" class="clock-face" />
+        <path d="M0 0V-11" class="clock-hand slow" />
+        <g class="spin"><path d="M0 0H10" class="clock-hand" /></g>
+      </g>
+    </g>
+
+    <!-- movers -->
+    <g class="mv inv">
+      <rect x="-22" y="-28" width="44" height="56" rx="4" class="paper" />
+      <path d="M8 -28V-18H22" class="fold" />
+      <path d="M-13 -12H6M-13 -3H13M-13 6H13M-13 15H4" class="lines" />
+      <g class="stamp"><g transform="rotate(-14)">
+        <rect x="-26" y="-10" width="52" height="20" rx="3" />
+        <text y="5" text-anchor="middle">PAID</text>
+      </g></g>
+    </g>
+
+    <g class="mv bill b1"><rect x="-24" y="-13" width="48" height="26" rx="4" /><text y="6" text-anchor="middle">$</text></g>
+    <g class="mv bill b2"><rect x="-24" y="-13" width="48" height="26" rx="4" /><text y="6" text-anchor="middle">$</text></g>
+    <g class="mv bill b3"><rect x="-24" y="-13" width="48" height="26" rx="4" /><text y="6" text-anchor="middle">$</text></g>
+
+    <g class="mv pay"><rect x="-24" y="-13" width="48" height="26" rx="4" /><text y="6" text-anchor="middle">$</text></g>
+
+    <g class="mv rest"><rect x="-17" y="-10" width="34" height="20" rx="3" /><text y="5" text-anchor="middle">$</text></g>
+    <g class="mv fee"><circle r="10" /><text y="4" text-anchor="middle">fee</text></g>
+  </svg>
+
+  <ol class="mf-steps">
+    {steps.map((s, i) => <li class={`s${i + 1}`}><span class="sn">0{i + 1}</span>{s}</li>)}
+  </ol>
+  <div class="mf-progress" aria-hidden="true"><span></span></div>
+</figure>
+
+<script>
+  for (const fig of document.querySelectorAll<HTMLElement>('[data-moneyflow]')) {
+    const btn = fig.querySelector<HTMLButtonElement>('.mf-toggle');
+    btn?.addEventListener('click', () => {
+      const paused = fig.classList.toggle('is-paused');
+      btn.textContent = paused ? 'Play' : 'Pause';
+      btn.setAttribute('aria-pressed', String(paused));
+    });
+  }
+</script>
+
+<style>
+  .mf { --loop: 14s; margin: 0; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(18px, 3vw, 28px); }
+  .mf-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 8px; }
+  .mf-head figcaption { font-weight: 700; }
+  .mf-toggle { font: inherit; font-size: .85rem; font-weight: 600; color: var(--navy); background: var(--gray); border: 1px solid var(--line); border-radius: 999px; padding: .35em .9em; cursor: pointer; }
+  .mf-toggle:hover { border-color: var(--slate); }
+  .mf-svg { width: 100%; height: auto; overflow: visible; font-family: var(--font); }
+  .is-paused *, .is-paused *::before, .is-paused *::after { animation-play-state: paused !important; }
+
+  /* routes and labels */
+  .route { fill: none; stroke: #9AA7B8; stroke-width: 2.5; stroke-dasharray: 2 10; stroke-linecap: round; animation: flow 1.2s linear infinite; }
+  @keyframes flow { to { stroke-dashoffset: -12; } }
+  .arc-label { font-size: 19px; font-weight: 600; fill: var(--slate); }
+  .node-label { font-size: 22px; font-weight: 700; fill: var(--navy); }
+  .disc { fill: var(--gray); stroke: var(--line); stroke-width: 2; }
+  .disc.navy { fill: var(--navy); stroke: var(--navy); }
+  .ico { fill: none; stroke: var(--navy); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .ico.light { stroke: var(--white); }
+  .dial { animation: dial var(--loop) ease-in-out infinite; }
+  @keyframes dial { 0%, 70% { transform: rotate(0); } 74%, 100% { transform: rotate(360deg); } }
+
+  /* the business glows each time money lands */
+  .pulse-ring circle { fill: none; stroke: var(--orange); stroke-width: 3; opacity: 0; transform-box: fill-box; transform-origin: center; animation: ring var(--loop) ease-out infinite; }
+  @keyframes ring {
+    0%, 36% { opacity: 0; transform: scale(1); }
+    37% { opacity: 1; transform: scale(1); }
+    43% { opacity: 0; transform: scale(1.35); }
+    83% { opacity: 0; transform: scale(1); }
+    84% { opacity: 1; transform: scale(1); }
+    90%, 100% { opacity: 0; transform: scale(1.35); }
+  }
+
+  /* clock */
+  .clock-face { fill: var(--white); stroke: var(--navy); stroke-width: 3; }
+  .clock-hand { stroke: var(--navy); stroke-width: 3; stroke-linecap: round; }
+  .clock-hand.slow { stroke: var(--slate); }
+  .clock-in { opacity: 0; animation: clock var(--loop) ease infinite; }
+  @keyframes clock { 0%, 42% { opacity: 0; transform: scale(.6); } 46%, 58% { opacity: 1; transform: scale(1); } 62%, 100% { opacity: 0; transform: scale(.6); } }
+  .spin { animation: spin var(--loop) linear infinite; }
+  @keyframes spin { 0%, 44% { transform: rotate(0); } 58%, 100% { transform: rotate(1080deg); } }
+
+  /* movers start hidden; each animation places and shows them */
+  .mv { opacity: 0; }
+  .paper { fill: var(--white); stroke: var(--navy); stroke-width: 2.5; }
+  .fold { fill: var(--orange); stroke: var(--navy); stroke-width: 2.5; stroke-linejoin: round; }
+  .lines { stroke: var(--slate); stroke-width: 3; stroke-linecap: round; }
+  .bill rect, .rest rect { fill: var(--orange); stroke: var(--navy); stroke-width: 2.5; }
+  .bill text, .rest text { font-size: 17px; font-weight: 800; fill: var(--navy); }
+  .pay rect { fill: var(--navy); }
+  .pay text { font-size: 17px; font-weight: 800; fill: var(--white); }
+  .fee circle { fill: var(--white); stroke: var(--orange); stroke-width: 3; }
+  .fee text { font-size: 9px; font-weight: 800; fill: var(--navy); }
+
+  .inv { animation: inv var(--loop) cubic-bezier(.45,0,.25,1) infinite; }
+  @keyframes inv {
+    0% { opacity: 0; transform: translate(130px, 112px) scale(.4); }
+    4% { opacity: 1; transform: translate(130px, 112px) scale(1); }
+    8% { transform: translate(130px, 112px) rotate(0); }
+    15% { transform: translate(290px, 100px) rotate(8deg); }
+    22% { transform: translate(450px, 112px) rotate(0); }
+    90% { opacity: 1; transform: translate(450px, 112px); }
+    96%, 100% { opacity: 0; transform: translate(450px, 112px) scale(.8); }
+  }
+  .stamp { opacity: 0; animation: stamp var(--loop) ease-out infinite; }
+  .stamp rect { fill: var(--white); stroke: #C2410C; stroke-width: 3; }
+  .stamp text { font-size: 13px; font-weight: 800; letter-spacing: .12em; fill: #C2410C; }
+  @keyframes stamp { 0%, 69% { opacity: 0; transform: scale(2.2); } 72% { opacity: 1; transform: scale(1); } 90% { opacity: 1; } 96%, 100% { opacity: 0; } }
+
+  .bill { animation: cash var(--loop) cubic-bezier(.45,0,.25,1) infinite; }
+  .b2 { animation-delay: .45s; }
+  .b3 { animation-delay: .9s; }
+  @keyframes cash {
+    0%, 24% { opacity: 0; transform: translate(450px, 252px) scale(.5); }
+    26% { opacity: 1; transform: translate(450px, 252px) scale(1); }
+    31% { transform: translate(290px, 283px) rotate(-6deg); }
+    36% { opacity: 1; transform: translate(130px, 252px) rotate(0); }
+    38%, 100% { opacity: 0; transform: translate(130px, 252px) scale(.6); }
+  }
+
+  .pay { animation: pay var(--loop) cubic-bezier(.45,0,.25,1) infinite; }
+  @keyframes pay {
+    0%, 58% { opacity: 0; transform: translate(770px, 112px) scale(.5); }
+    60% { opacity: 1; transform: translate(770px, 112px) scale(1); }
+    64% { transform: translate(610px, 100px) rotate(-8deg); }
+    69% { opacity: 1; transform: translate(450px, 112px) rotate(0); }
+    71%, 100% { opacity: 0; transform: translate(450px, 112px) scale(.5); }
+  }
+
+  .rest { animation: rest var(--loop) cubic-bezier(.45,0,.25,1) infinite; }
+  @keyframes rest {
+    0%, 74% { opacity: 0; transform: translate(450px, 252px) scale(.5); }
+    76% { opacity: 1; transform: translate(450px, 252px) scale(1); }
+    80% { transform: translate(290px, 283px) rotate(-6deg); }
+    84% { opacity: 1; transform: translate(130px, 252px); }
+    86%, 100% { opacity: 0; transform: translate(130px, 252px) scale(.6); }
+  }
+  .fee { animation: fee var(--loop) ease-out infinite; }
+  @keyframes fee {
+    0%, 74% { opacity: 0; transform: translate(450px, 252px); }
+    76% { opacity: 1; transform: translate(450px, 252px); }
+    80% { opacity: 1; transform: translate(490px, 262px); }
+    92% { opacity: 1; transform: translate(490px, 262px); }
+    96%, 100% { opacity: 0; transform: translate(490px, 262px); }
+  }
+
+  /* step captions light up in time with the picture */
+  .mf-steps { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .mf-steps li { font-size: .92rem; line-height: 1.4; color: var(--slate); padding: 12px 12px 12px 14px; border-left: 3px solid var(--line); animation: var(--loop) ease infinite; }
+  .sn { display: block; font-weight: 800; font-size: .78rem; color: var(--slate); margin-bottom: 2px; font-variant-numeric: tabular-nums; }
+  .mf-steps .s1 { animation-name: cap1; } .mf-steps .s2 { animation-name: cap2; } .mf-steps .s3 { animation-name: cap3; } .mf-steps .s4 { animation-name: cap4; }
+  @keyframes cap1 { 0%, 23% { color: var(--navy); border-color: var(--orange); background: var(--gray); } 25%, 100% { color: var(--slate); border-color: var(--line); background: transparent; } }
+  @keyframes cap2 { 0%, 23% { color: var(--slate); border-color: var(--line); background: transparent; } 25%, 41% { color: var(--navy); border-color: var(--orange); background: var(--gray); } 43%, 100% { color: var(--slate); border-color: var(--line); background: transparent; } }
+  @keyframes cap3 { 0%, 42% { color: var(--slate); border-color: var(--line); background: transparent; } 44%, 72% { color: var(--navy); border-color: var(--orange); background: var(--gray); } 74%, 100% { color: var(--slate); border-color: var(--line); background: transparent; } }
+  @keyframes cap4 { 0%, 73% { color: var(--slate); border-color: var(--line); background: transparent; } 75%, 96% { color: var(--navy); border-color: var(--orange); background: var(--gray); } 98%, 100% { color: var(--slate); border-color: var(--line); background: transparent; } }
+
+  .mf-progress { height: 3px; background: var(--line); border-radius: 3px; margin-top: 14px; overflow: hidden; }
+  .mf-progress span { display: block; height: 100%; background: var(--orange); transform-origin: left; animation: prog var(--loop) linear infinite; }
+  @keyframes prog { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+  @media (max-width: 720px) {
+    .mf-steps { grid-template-columns: 1fr 1fr; }
+    .arc-label { display: none; }
+    .node-label { font-size: 30px; }
+  }
+
+  /* Reduced motion: a still diagram with every step shown */
+  @media (prefers-reduced-motion: reduce) {
+    .mf *, .mf *::before, .mf *::after { animation: none !important; }
+    .mf-toggle, .mf-progress, .clock-in, .mv { display: none; }
+    .mf-steps li { color: var(--navy); border-color: var(--orange); }
+  }
+</style>

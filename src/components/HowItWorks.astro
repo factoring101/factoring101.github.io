@@ -12,7 +12,7 @@ import { howItWorks } from '../data/site.js';
   ))}
 </div>
 
-<div class="split" aria-label="How the invoice value is divided">
+<div class="split" data-reveal aria-label="How the invoice value is divided">
   <p class="split-label">Where the invoice money goes <span>(shapes are illustrative, not to scale)</span></p>
   <div class="bar">
     <div class="seg adv"><strong>Advance</strong><span>paid to you up front</span></div>
@@ -24,6 +24,17 @@ import { howItWorks } from '../data/site.js';
     <div class="seg reb"><strong>Back to you</strong></div>
   </div>
 </div>
+
+<script>
+  // Grow the bars in when they scroll into view. Without JavaScript they simply show.
+  const els = document.querySelectorAll<HTMLElement>('[data-reveal]');
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    }, { threshold: 0.4 });
+    for (const el of els) { el.classList.add('will-reveal'); io.observe(el); }
+  }
+</script>
 
 <style>
   .flow { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
@@ -47,6 +58,17 @@ import { howItWorks } from '../data/site.js';
   .ghost { visibility: hidden; }
   .fee { background: var(--orange); color: var(--navy); padding: 12px 8px; }
   .reb { background: #E3E8EF; }
+  .will-reveal .seg { transform: scaleX(0); transform-origin: left; transition: transform .7s cubic-bezier(.2,.8,.2,1); }
+  .will-reveal .seg > * { opacity: 0; transition: opacity .3s ease; }
+  .will-reveal.in .seg { transform: none; }
+  .will-reveal.in .seg > * { opacity: 1; }
+  .will-reveal.in .res { transition-delay: .35s; }
+  .will-reveal.in .res > * { transition-delay: 1s; }
+  .will-reveal.in .fee { transition-delay: .9s; }
+  .will-reveal.in .fee > * { transition-delay: 1.5s; }
+  .will-reveal.in .reb { transition-delay: 1.15s; }
+  .will-reveal.in .reb > * { transition-delay: 1.75s; }
+  .will-reveal.in .adv > * { transition-delay: .6s; }
   @media (max-width: 900px) {
     .flow { grid-template-columns: 1fr 1fr; }
     .track { display: none; }
