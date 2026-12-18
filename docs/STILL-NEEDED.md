@@ -1,7 +1,7 @@
 # Still needed from the owner
 
-- [ ] Make the repo public and rename it factoring101.github.io (test site), then Settings > Pages > Source: GitHub Actions
-- [ ] Launch later: SITE_URL variable, public/CNAME, DNS at the registrar for factoring101.org
+- [ ] Launch: add the DNS records in README (Hosting) at the registrar, then Settings > Pages > Custom domain: factoring101.org, then tick "Enforce HTTPS"
+- [ ] Launch: delete the Actions variable SITE_URL if it was ever set to the github.io address
 - [ ] "About" text: who runs Factoring 101 and why (`site.about` in src/data/site.js)
 - [ ] Contact email for the site (`site.email` in src/data/site.js)
 - [ ] Confirm the independence statement: "does not sell factoring, broker deals or recommend providers", and no referral fees

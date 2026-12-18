@@ -62,11 +62,20 @@ cite sources, and education only (not advice).
 GitHub Pages, from `.github/workflows/deploy.yml`. Every push to `main` builds,
 checks and publishes. Pull requests are built and checked but not published.
 
-**Now (testing):** the site lives at https://factoring101.github.io (the repo is
-named `factoring101.github.io` so it is served from the root). `robots.txt` tells
-search engines to stay away.
+**Live:** the site is served at https://factoring101.org (`public/CNAME`, custom
+domain under Settings > Pages, DNS at the registrar pointing at GitHub Pages).
+The old address https://factoring101.github.io forwards there. `robots.txt`
+invites search engines in.
 
-**At launch:** set the Actions variable `SITE_URL` to `https://factoring101.org`,
-add `public/CNAME` containing `factoring101.org`, set the custom domain under
-Settings > Pages, and point the domain's DNS at GitHub Pages. The same build
-then invites search engines in.
+DNS records for factoring101.org (at the registrar):
+
+| Type  | Host / Name | Value                    |
+|-------|-------------|--------------------------|
+| A     | @           | 185.199.108.153          |
+| A     | @           | 185.199.109.153          |
+| A     | @           | 185.199.110.153          |
+| A     | @           | 185.199.111.153          |
+| CNAME | www         | factoring101.github.io   |
+
+To build a hidden test copy elsewhere, set the Actions variable `SITE_URL` to
+that address: the build then tells search engines to stay away.
