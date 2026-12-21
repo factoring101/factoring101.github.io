@@ -1,0 +1,55 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PostCard from '../../components/PostCard.astro';
+const all = (await getCollection('posts', ({ data }) => !data.draft)).sort((a, b) => a.data.title.localeCompare(b.data.title));
+const types = (await getCollection('types')).sort((a, b) => a.data.order - b.data.order);
+// Topics grouped by the kind of factoring they cover. Topics tagged with no type go under "General".
+const groups = [
+  ...types.map((t) => ({ id: t.id, title: `${t.data.short} factoring`, items: all.filter((p) => p.data.types.some((x) => x.id === t.id)) })),
+  { id: 'general', title: 'General', items: all.filter((p) => p.data.types.length === 0) },
+].filter((g) => g.items.length);
+---
+<Base title="Topics" description="Factoring explained topic by topic, each written by an invited contributor with real experience, grouped by type of factoring.">
+  <section class="page-hero on-navy grid-bg">
+    <div class="wrap">
+      <span class="eyebrow">Topics</span>
+      <h1>Factoring, topic by topic</h1>
+      <p class="lede">Each topic is explained by an invited contributor who works with factoring. You'll find who wrote it, and where they work, at the end of every topic.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      {groups.length ? (
+        <>
+          {groups.length > 1 && (
+            <nav class="jump" aria-label="Jump to a type of factoring">
+              {groups.map((g) => <a class="chip" href={`#${g.id}`}>{g.title}</a>)}
+            </nav>
+          )}
+          {groups.map((g) => (
+            <div class="group" id={g.id}>
+              <div class="rule-head"><h2>{g.title}</h2></div>
+              <div class="list">{g.items.map((p) => <PostCard post={p} />)}</div>
+            </div>
+          ))}
+        </>
+      ) : (
+        <div class="slot big">
+          <span class="kicker">Coming soon</span>
+          <p class="big-t">The first topics are being written by our invited contributors.</p>
+          <p>Until then, start with <a href="/factoring/freight/">freight factoring</a> or <a href="/learn/">the basics</a>.</p>
+        </div>
+      )}
+    </div>
+  </section>
+</Base>
+<style>
+  .jump { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 36px; }
+  .jump .chip { font-size: .85rem; font-weight: 600; text-decoration: none; }
+  .group { margin-bottom: 48px; scroll-margin-top: 110px; }
+  .list { display: grid; grid-template-columns: repeat(2, 1fr); column-gap: 40px; }
+  .slot.big { align-items: flex-start; padding: 48px; }
+  .big-t { font-size: 1.5rem; font-weight: 800; color: var(--navy) !important; letter-spacing: -0.02em; }
+  @media (max-width: 760px) { .list { grid-template-columns: 1fr; } }
+</style>

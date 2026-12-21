@@ -28,7 +28,7 @@ const episodes = await getCollection('podcast', ({ data }) => data.guests.some((
   <section class="section">
     <div class="narrow">
       <div class="prose"><Content /></div>
-      {posts.length > 0 && <><div class="rule-head"><h2>Posts</h2></div>{posts.map((p) => <PostCard post={p} />)}</>}
+      {posts.length > 0 && <><div class="rule-head"><h2>Topics by {d.name.split(' ')[0]}</h2></div>{posts.map((p) => <PostCard post={p} />)}</>}
       {episodes.length > 0 && <><div class="rule-head"><h2>On the podcast</h2></div><ul>{episodes.map((e) => <li><a href="/podcast/">{e.data.title}</a></li>)}</ul></>}
     </div>
   </section>

@@ -18,7 +18,7 @@ export const site = {
 };
 
 export const nav = [
-  { href: '/posts/', label: 'Posts' },
+  { href: '/topics/', label: 'Topics' },
   { href: '/factoring/', label: 'Factoring types' },
   { href: '/podcast/', label: 'Podcast' },
   { href: '/news/', label: 'News' },

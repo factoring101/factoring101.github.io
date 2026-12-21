@@ -1,20 +1,14 @@
 ---
 import { getEntry } from 'astro:content';
-import { fmtDate } from '../data/site.js';
-import Avatar from './Avatar.astro';
 interface Props { post: any; big?: boolean }
 const { post, big = false } = Astro.props;
-const author = await getEntry(post.data.author);
 const types = await Promise.all(post.data.types.map((t) => getEntry(t)));
 ---
-<a class:list={['post-card', { big }]} href={`/posts/${post.id}/`}>
+<a class:list={['post-card', { big }]} href={`/topics/${post.id}/`}>
   {types.length > 0 && <span class="kicker">{types.map((t) => t.data.short).join(' · ')}</span>}
   <h3>{post.data.title}</h3>
   <p>{post.data.summary}</p>
-  <span class="by">
-    <Avatar person={author.data} size={40} />
-    <span><strong>{author.data.name}</strong><br />{author.data.role}{author.data.affiliation ? `, ${author.data.affiliation}` : ''} · {fmtDate(post.data.date)}</span>
-  </span>
+  <span class="go">Read the topic <span aria-hidden="true">→</span></span>
 </a>
 <style>
   .post-card { display: flex; flex-direction: column; gap: 10px; text-decoration: none; color: inherit; padding: 24px 0; border-top: 2px solid var(--navy); }
@@ -23,6 +17,5 @@ const types = await Promise.all(post.data.types.map((t) => getEntry(t)));
   .big h3 { font-size: clamp(1.7rem, 3vw, 2.4rem); letter-spacing: -0.03em; }
   p { color: var(--slate); margin: 0; }
   .post-card:hover h3 { text-decoration: underline; text-decoration-color: var(--orange); text-decoration-thickness: 2px; text-underline-offset: 4px; }
-  .by { display: flex; gap: 10px; align-items: center; font-size: .85rem; color: var(--slate); margin-top: 6px; line-height: 1.35; }
-  .by strong { color: var(--navy); }
+  .go { font-size: .88rem; font-weight: 700; color: var(--navy); margin-top: 4px; }
 </style>

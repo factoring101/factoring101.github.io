@@ -20,13 +20,14 @@ const types = await Promise.all(d.types.map((t) => getEntry(t)));
       <p class="kick">{types.map((t) => <a href={`/factoring/${t.id}/`}>{t.data.short}</a>)}</p>
       <h1>{d.title}</h1>
       <p class="lede">{d.summary}</p>
-      <p class="meta"><Avatar person={author.data} size={32} light /><span>By <a href={`/contributors/${author.id}/`}>{author.data.name}</a> · {fmtDate(d.date, true)} · {minutes(post.body)} min read</span></p>
+      <p class="meta">{minutes(post.body)} min read · Updated {fmtDate(d.date, true)}</p>
     </div>
   </section>
   <article class="section">
     <div class="narrow">
       <div class="prose"><Content /></div>
-      <aside class="author">
+      <aside class="author" aria-label="About the contributor">
+        <p class="written">Written by</p>
         <Avatar person={author.data} size={72} />
         <div>
           <p class="name"><a href={`/contributors/${author.id}/`}>{author.data.name}</a></p>
@@ -43,12 +44,13 @@ const types = await Promise.all(d.types.map((t) => getEntry(t)));
   .kick { display: flex; gap: 10px; margin: 0 0 18px; }
   .kick a { font-size: .76rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--orange) !important; text-decoration: none; }
   .hero h1 { font-size: clamp(2rem, 4.6vw, 3.4rem); }
-  .meta { color: #B9C4D3; font-size: .92rem; margin-top: 20px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-  .author { display: flex; gap: 18px; align-items: flex-start; border-top: 3px solid var(--navy); margin-top: 48px; padding-top: 22px; }
-  .author img { border-radius: 50%; object-fit: cover; }
+  .meta { color: #B9C4D3; font-size: .92rem; margin-top: 20px; }
+  .author { display: flex; flex-wrap: wrap; gap: 0 18px; align-items: flex-start; border-top: 3px solid var(--navy); margin-top: 48px; padding-top: 22px; }
+  .author > div { flex: 1 1 240px; }
   .name { font-weight: 800; font-size: 1.15rem; margin: 0; }
   .name a { text-decoration: none; }
   .role { color: var(--slate); margin: 2px 0 8px; }
   .disc { font-size: .88rem; color: var(--slate); margin: 0; }
   .note { margin-top: 32px; }
+  .written { flex-basis: 100%; margin: 0 0 4px; font-size: .76rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #C2410C; }
 </style>

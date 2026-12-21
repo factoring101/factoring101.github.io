@@ -68,7 +68,7 @@ const lessons = (await getCollection('learn')).sort((a, b) => a.data.module - b.
   <!-- POSTS -->
   <section class="section">
     <div class="wrap">
-      <div class="rule-head"><h2>From the community</h2><a href="/posts/">All posts →</a></div>
+      <div class="rule-head"><h2>Topics, explained</h2><a href="/topics/">All topics →</a></div>
       {featured ? (
         <div class="posts-grid">
           <div class="feature"><PostCard post={featured} big /></div>
@@ -79,7 +79,7 @@ const lessons = (await getCollection('learn')).sort((a, b) => a.data.module - b.
           <div>
             <span class="kicker">By invitation</span>
             <h3>Written by people who do the work.</h3>
-            <p>Every post on Factoring 101 comes from an invited contributor. The first ones are on the way.</p>
+            <p>Every topic on Factoring 101 is written by an invited contributor. The first ones are on the way.</p>
           </div>
           <ol class="voices">
             {contributorKinds.map((k, i) => (

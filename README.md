@@ -17,7 +17,7 @@ Every kind of content is a folder of Markdown files. The file name becomes the U
 | What | Folder | Shows up at |
 | --- | --- | --- |
 | Contributors (name, role, affiliation, photo) | `src/content/contributors/` | `/contributors/` and every byline |
-| Posts (title, summary, date, author, types) | `src/content/posts/` | `/posts/`, the homepage and each type page |
+| Topics (title, summary, date, author, types) | `src/content/posts/` | `/topics/` (grouped by type of factoring), the homepage and each type page. The contributor is shown at the end of each topic |
 | Kinds of factoring | `src/content/types/` | `/factoring/` |
 | News (title, date, source, sourceUrl) | `src/content/news/` | `/news/` |
 | Events (title, start, location, organizer, url) | `src/content/events/` | `/events/` |
