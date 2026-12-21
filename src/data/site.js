@@ -15,7 +15,7 @@ export const site = {
   // newsletter community on Beehiiv. While null, the button is hidden. Writing stays invite-only.
   communityUrl: 'https://factoring101.beehiiv.com/community',
   // The Factoring 101 LinkedIn page people can follow. While null, "Follow us" is hidden.
-  linkedinPageUrl: null,
+  linkedinPageUrl: 'https://www.linkedin.com/company/factoring-101',
   about: null,        // a few sentences on who runs Factoring 101 and why
 };
 
