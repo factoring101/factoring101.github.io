@@ -45,7 +45,7 @@ With Claude, just paste the draft and say who wrote it.
 ## The "Join the community" button
 
 Set `communityUrl` in `src/data/site.js` to the link readers should join (for
-example the LinkedIn group). The button then appears in the header, on the home
+now the Beehiiv community sign-up). The button then appears in the header, on the home
 page and on the community page. While it is empty the button is hidden.
 Set `linkedinPageUrl` to the Factoring 101 LinkedIn page and a "Follow us on
 LinkedIn" button appears beside it (and both links go in the footer).
