@@ -1,0 +1,15 @@
+---
+// A contributor's photo, or their initials in a navy circle when there is no photo yet.
+// Photos go in public/people/ and are named in the contributor's `photo` field.
+interface Props { person: { name: string; photo?: string }; size?: number; light?: boolean }
+const { person, size = 36, light = false } = Astro.props;
+const initials = person.name.split(' ').map((w) => w[0]).slice(0, 2).join('');
+---
+{person.photo
+  ? <img class="avatar-img" src={person.photo} alt={person.name} width={size} height={size} loading="lazy" style={`width:${size}px;height:${size}px`} />
+  : <span class:list={['avatar-ini', { light }]} aria-hidden="true" style={`width:${size}px;height:${size}px;font-size:${Math.round(size * 0.3)}px`}>{initials}</span>}
+<style>
+  .avatar-img { border-radius: 50%; object-fit: cover; flex: none; background: var(--gray); }
+  .avatar-ini { border-radius: 50%; background: var(--navy); color: var(--white); display: grid; place-items: center; font-weight: 800; flex: none; }
+  .avatar-ini.light { background: var(--white); color: var(--navy); }
+</style>

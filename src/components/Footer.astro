@@ -20,6 +20,8 @@ const year = new Date().getFullYear();
         <li><a href="/community/">How it works</a></li>
         <li><a href="/contributors/">Contributors</a></li>
         <li><a href="/community/#guidelines">Contributor guidelines</a></li>
+        {site.communityUrl && <li><a href={site.communityUrl} target="_blank" rel="noopener">Join the community</a></li>}
+        {site.linkedinPageUrl && <li><a href={site.linkedinPageUrl} target="_blank" rel="noopener">Follow us on LinkedIn</a></li>}
       </ul>
     </div>
     <div>

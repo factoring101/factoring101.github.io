@@ -1,6 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
 import { site, contributorKinds } from '../data/site.js';
+import JoinButton from '../components/JoinButton.astro';
+import FollowButton from '../components/FollowButton.astro';
+const joinUrl = site.communityUrl || site.newsletterUrl;
 ---
 <Base title="The community" description="Factoring 101 is invite-only: contributors and podcast guests take part by invitation. Who we invite, and the guidelines every contributor follows.">
   <section class="page-hero on-navy grid-bg">
@@ -8,6 +11,13 @@ import { site, contributorKinds } from '../data/site.js';
       <span class="eyebrow">The community</span>
       <h1>An invite-only community</h1>
       <p class="lede">Contributors and podcast guests take part by invitation. That keeps every voice on Factoring 101 grounded in real experience, and keeps sales pitches out.</p>
+      {(joinUrl || site.linkedinPageUrl) && (
+        <div class="join" id="join">
+          <p><strong>Everyone is welcome to join as a reader.</strong> It's free: new topics, podcast episodes and events come straight to your inbox.</p>
+          <div class="join-btns"><JoinButton /><FollowButton /></div>
+          <p class="fine">Joining makes you a reader. Contributors and podcast guests are invite-only: there's no application.</p>
+        </div>
+      )}
     </div>
   </section>
 
@@ -38,6 +48,11 @@ import { site, contributorKinds } from '../data/site.js';
   </section>
 </Base>
 <style>
+  .join { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; max-width: 760px; }
+  .join p { margin: 0; color: #DCE3EC; flex: 1 1 320px; }
+  .join-btns { display: flex; flex-wrap: wrap; gap: 12px; }
+  .join .fine { flex-basis: 100%; font-size: .88rem; color: #B9C4D3; }
+  .join strong { color: var(--white); }
   .two { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
   #guidelines { scroll-margin-top: 110px; }
   .kinds { list-style: none; margin: 0 0 20px; padding: 0; }

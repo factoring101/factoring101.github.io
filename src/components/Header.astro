@@ -1,6 +1,8 @@
 ---
 import Logo from './Logo.astro';
-import { nav } from '../data/site.js';
+import { nav, site } from '../data/site.js';
+import JoinButton from './JoinButton.astro';
+const joinUrl = site.communityUrl || site.newsletterUrl;
 const path = Astro.url.pathname;
 const isActive = (href) => path.startsWith(href.replace(/\/$/, ''));
 ---
@@ -20,7 +22,7 @@ const isActive = (href) => path.startsWith(href.replace(/\/$/, ''));
         ))}
       </ul>
     </nav>
-    <a class="btn btn-primary cta" href="/factoring/freight/">Freight factoring</a>
+    {joinUrl ? <JoinButton class="btn btn-primary cta" /> : <a class="btn btn-primary cta" href="/factoring/freight/">Freight factoring</a>}
     <details class="menu">
       <summary aria-label="Open menu"><span></span><span></span><span></span></summary>
       <div class="panel">
@@ -28,7 +30,7 @@ const isActive = (href) => path.startsWith(href.replace(/\/$/, ''));
         <a href="/glossary/">Glossary</a>
         <a href="/tools/true-cost/">Cost calculator</a>
         <a href="/about/">About</a>
-        <a class="btn btn-primary" href="/factoring/freight/">Freight factoring</a>
+        {joinUrl ? <JoinButton /> : <a class="btn btn-primary" href="/factoring/freight/">Freight factoring</a>}
       </div>
     </details>
   </div>

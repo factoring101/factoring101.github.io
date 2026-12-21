@@ -11,11 +11,16 @@ export const site = {
   // Still owed by the owner. Leave null until supplied; the site hides what depends on them.
   email: null,        // public contact email
   newsletterUrl: null,// link to the newsletter sign-up
+  // Where the "Join the community" button sends readers: the free Factoring 101
+  // newsletter community on Beehiiv. While null, the button is hidden. Writing stays invite-only.
+  communityUrl: 'https://factoring101.beehiiv.com/community',
+  // The Factoring 101 LinkedIn page people can follow. While null, "Follow us" is hidden.
+  linkedinPageUrl: 'https://www.linkedin.com/company/factoring-101',
   about: null,        // a few sentences on who runs Factoring 101 and why
 };
 
 export const nav = [
-  { href: '/posts/', label: 'Posts' },
+  { href: '/topics/', label: 'Topics' },
   { href: '/factoring/', label: 'Factoring types' },
   { href: '/podcast/', label: 'Podcast' },
   { href: '/news/', label: 'News' },

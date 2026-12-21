@@ -17,7 +17,7 @@ Every kind of content is a folder of Markdown files. The file name becomes the U
 | What | Folder | Shows up at |
 | --- | --- | --- |
 | Contributors (name, role, affiliation, photo) | `src/content/contributors/` | `/contributors/` and every byline |
-| Posts (title, summary, date, author, types) | `src/content/posts/` | `/posts/`, the homepage and each type page |
+| Topics (title, summary, date, author, types) | `src/content/posts/` | `/topics/` (grouped by type of factoring), the homepage and each type page. The contributor is shown at the end of each topic |
 | Kinds of factoring | `src/content/types/` | `/factoring/` |
 | News (title, date, source, sourceUrl) | `src/content/news/` | `/news/` |
 | Events (title, start, location, organizer, url) | `src/content/events/` | `/events/` |
@@ -33,11 +33,22 @@ The fields each folder needs are listed in `src/content.config.ts`. A post's
 
 ### Publishing a contributor's post
 
-1. Add the contributor once: `src/content/contributors/jane-doe.md`.
+1. Add the contributor once: `src/content/contributors/jane-doe.md`. For their
+   photo, save a square headshot as `public/people/jane-doe.jpg` and add
+   `photo: /people/jane-doe.jpg`. It then shows on their profile, on every post
+   card and on their posts. Without a photo, their initials show instead.
 2. Add the post: `src/content/posts/my-post.md` with `author: jane-doe`.
 3. Open a pull request; merging it publishes the post.
 
 With Claude, just paste the draft and say who wrote it.
+
+## The "Join the community" button
+
+Set `communityUrl` in `src/data/site.js` to the link readers should join (for
+now the Beehiiv community sign-up). The button then appears in the header, on the home
+page and on the community page. While it is empty the button is hidden.
+Set `linkedinPageUrl` to the Factoring 101 LinkedIn page and a "Follow us on
+LinkedIn" button appears beside it (and both links go in the footer).
 
 ## The site check
 
@@ -45,7 +56,8 @@ With Claude, just paste the draft and say who wrote it.
 and fails the build if a page:
 
 - has more or fewer than one `<h1>`, or no title or meta description;
-- links to a page on this site that doesn't exist;
+- links to a page on this site that doesn't exist, or shows an image (such as a
+  contributor photo) that isn't in `public/`;
 - names a factoring company the site must stay separate from;
 - uses a colour gradient (brand rule).
 

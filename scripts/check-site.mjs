@@ -50,6 +50,11 @@ for (const f of html) {
     }
   }
 
+  // 4b. No image (e.g. a contributor photo) pointing at a file that is not in public/
+  for (const [, src2] of src.matchAll(/<img[^>]*\ssrc="(\/[^"#?]*)/g)) {
+    if (!src2.startsWith('//') && !pages.has(src2)) errors.push(`${page}: shows image ${src2}, which does not exist (check public/)`);
+  }
+
   for (const re of BANNED) if (re.test(text)) errors.push(`${page}: mentions a name on the BANNED_NAMES list`);
 
   // 5. Placeholders: listed, never shown to visitors by accident
