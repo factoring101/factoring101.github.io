@@ -27,7 +27,7 @@ const types = await Promise.all(d.types.map((t) => getEntry(t)));
     <div class="narrow">
       <div class="prose"><Content /></div>
       <aside class="author" aria-label="About the contributor">
-        <p class="written">Written by</p>
+        <p class="written">Written by an invited contributor</p>
         <Avatar person={author.data} size={72} />
         <div>
           <p class="name"><a href={`/contributors/${author.id}/`}>{author.data.name}</a></p>
