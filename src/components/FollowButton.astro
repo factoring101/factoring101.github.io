@@ -1,0 +1,7 @@
+---
+// "Follow us on LinkedIn" button. Goes to site.linkedinPageUrl; renders nothing until set.
+import { site } from '../data/site.js';
+interface Props { class?: string }
+const { class: cls = 'btn btn-ghost' } = Astro.props;
+---
+{site.linkedinPageUrl && <a class={cls} href={site.linkedinPageUrl} target="_blank" rel="noopener">Follow us on LinkedIn</a>}

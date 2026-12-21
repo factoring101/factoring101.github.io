@@ -14,6 +14,8 @@ export const site = {
   // Where the "Join the community" button sends readers (for example the LinkedIn
   // group link). While null, the button is hidden. Writing stays invite-only.
   communityUrl: null,
+  // The Factoring 101 LinkedIn page people can follow. While null, "Follow us" is hidden.
+  linkedinPageUrl: null,
   about: null,        // a few sentences on who runs Factoring 101 and why
 };
 

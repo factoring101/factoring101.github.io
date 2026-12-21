@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import { site, contributorKinds } from '../data/site.js';
 import JoinButton from '../components/JoinButton.astro';
+import FollowButton from '../components/FollowButton.astro';
 const joinUrl = site.communityUrl || site.newsletterUrl;
 ---
 <Base title="The community" description="Factoring 101 is invite-only: contributors and podcast guests take part by invitation. Who we invite, and the guidelines every contributor follows.">
@@ -10,10 +11,10 @@ const joinUrl = site.communityUrl || site.newsletterUrl;
       <span class="eyebrow">The community</span>
       <h1>An invite-only community</h1>
       <p class="lede">Contributors and podcast guests take part by invitation. That keeps every voice on Factoring 101 grounded in real experience, and keeps sales pitches out.</p>
-      {joinUrl && (
+      {(joinUrl || site.linkedinPageUrl) && (
         <div class="join" id="join">
-          <p><strong>Everyone is welcome to join as a reader.</strong> Follow new posts, episodes and events, and talk factoring with people who work in it.</p>
-          <JoinButton />
+          <p><strong>Everyone is welcome to join as a reader.</strong> Follow new topics, episodes and events, and talk factoring with people who work in it.</p>
+          <div class="join-btns"><JoinButton /><FollowButton /></div>
         </div>
       )}
     </div>
@@ -48,6 +49,7 @@ const joinUrl = site.communityUrl || site.newsletterUrl;
 <style>
   .join { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; max-width: 760px; }
   .join p { margin: 0; color: #DCE3EC; flex: 1 1 320px; }
+  .join-btns { display: flex; flex-wrap: wrap; gap: 12px; }
   .join strong { color: var(--white); }
   .two { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
   #guidelines { scroll-margin-top: 110px; }

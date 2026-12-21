@@ -7,6 +7,7 @@
 - [ ] Confirm the independence statement: "does not sell factoring, broker deals or recommend providers", and no referral fees
 - [ ] Newsletter sign-up link, if wanted (`site.newsletterUrl`)
 - [ ] "Join the community" link (`site.communityUrl` in src/data/site.js), e.g. the LinkedIn group URL. The button stays hidden until this is set
+- [ ] Factoring 101 LinkedIn page URL (`site.linkedinPageUrl`) for the "Follow us on LinkedIn" button
 - [ ] Invited contributors: name, role, affiliation, photo, and their first posts. Photos: a square headshot (at least 400x400) saved in `public/people/` (e.g. `public/people/jane-doe.jpg`), named in the contributor's `photo:` field, with the person's permission
 - [ ] Optional: set the private BANNED_NAMES Actions variable (Settings > Secrets and variables > Actions > Variables)
 - [ ] Podcast: first episode and where audio will be hosted

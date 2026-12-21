@@ -6,6 +6,7 @@ import TypeGrid from '../components/TypeGrid.astro';
 import MoneyFlow from '../components/MoneyFlow.astro';
 import { independence, contributorKinds, fmtDate, site } from '../data/site.js';
 import JoinButton from '../components/JoinButton.astro';
+import FollowButton from '../components/FollowButton.astro';
 const joinUrl = site.communityUrl || site.newsletterUrl;
 import { pad } from '../data/reading.js';
 
@@ -183,6 +184,7 @@ const lessons = (await getCollection('learn')).sort((a, b) => a.data.module - b.
       <div class="join-actions">
         <div class="join-btns">
           <JoinButton />
+          <FollowButton />
           <a class="btn btn-ghost" href="/community/">How the community works</a>
         </div>
         <p class="indep">{independence}</p>
