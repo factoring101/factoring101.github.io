@@ -1,6 +1,7 @@
 ---
 import { getEntry } from 'astro:content';
 import { fmtDate } from '../data/site.js';
+import Avatar from './Avatar.astro';
 interface Props { post: any; big?: boolean }
 const { post, big = false } = Astro.props;
 const author = await getEntry(post.data.author);
@@ -11,7 +12,7 @@ const types = await Promise.all(post.data.types.map((t) => getEntry(t)));
   <h3>{post.data.title}</h3>
   <p>{post.data.summary}</p>
   <span class="by">
-    <span class="avatar" aria-hidden="true">{author.data.name.split(' ').map((w) => w[0]).slice(0, 2).join('')}</span>
+    <Avatar person={author.data} size={40} />
     <span><strong>{author.data.name}</strong><br />{author.data.role}{author.data.affiliation ? `, ${author.data.affiliation}` : ''} · {fmtDate(post.data.date)}</span>
   </span>
 </a>
@@ -24,5 +25,4 @@ const types = await Promise.all(post.data.types.map((t) => getEntry(t)));
   .post-card:hover h3 { text-decoration: underline; text-decoration-color: var(--orange); text-decoration-thickness: 2px; text-underline-offset: 4px; }
   .by { display: flex; gap: 10px; align-items: center; font-size: .85rem; color: var(--slate); margin-top: 6px; line-height: 1.35; }
   .by strong { color: var(--navy); }
-  .avatar { width: 36px; height: 36px; border-radius: 50%; background: var(--navy); color: var(--white); display: grid; place-items: center; font-weight: 800; font-size: .8rem; flex: none; }
 </style>

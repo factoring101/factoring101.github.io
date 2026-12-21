@@ -11,6 +11,9 @@ export const site = {
   // Still owed by the owner. Leave null until supplied; the site hides what depends on them.
   email: null,        // public contact email
   newsletterUrl: null,// link to the newsletter sign-up
+  // Where the "Join the community" button sends readers (for example the LinkedIn
+  // group link). While null, the button is hidden. Writing stays invite-only.
+  communityUrl: null,
   about: null,        // a few sentences on who runs Factoring 101 and why
 };
 

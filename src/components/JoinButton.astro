@@ -1,0 +1,9 @@
+---
+// "Join the community" button. Goes to site.communityUrl (e.g. the LinkedIn group),
+// or the newsletter if that is all we have. Renders nothing until one is set.
+import { site } from '../data/site.js';
+interface Props { class?: string; label?: string }
+const { class: cls = 'btn btn-primary', label = 'Join the community' } = Astro.props;
+const url = site.communityUrl || site.newsletterUrl;
+---
+{url && <a class={cls} href={url} target="_blank" rel="noopener">{label} <span class="arrow" aria-hidden="true">→</span></a>}
